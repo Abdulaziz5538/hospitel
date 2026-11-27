@@ -1,0 +1,3951 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <!-- =====================================================================
+       SECTION 1: INDEX.HTML — DOCUMENT HEAD, FONTS, ICONS & STYLING
+       Note: In a multi-file production setup, the <style> block below maps to
+       `style.css` and the <script> block at the bottom maps to `script.js`.
+       ===================================================================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEDICARE PREMIUM HOSPITAL — International Medical Excellence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* =====================================================================
+       SECTION 2: STYLE.CSS — DESIGN TOKENS, THEMES, LAYOUT & ANIMATIONS
+       Color Palette:
+       - Crisp White (#FFFFFF) & Soft Grey (#F8FAFC / #E2E8F0)
+       - Medical Blue (#0284C7 / #0369A1) & Light Turquoise (#14B8A6 / #2DD4BF)
+       - Dark Navy (#0F172A)
+       ===================================================================== */
+    :root {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F8FAFC;
+      --bg-tertiary: #F1F5F9;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-glass: rgba(255, 255, 255, 0.72);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-color: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --med-blue: #0284C7;
+      --med-blue-dark: #0369A1;
+      --med-blue-light: #E0F2FE;
+      --turquoise: #14B8A6;
+      --turquoise-bright: #2DD4BF;
+      --turquoise-light: #CCFBF1;
+      --navy: #0F172A;
+      --navy-soft: #1E293B;
+
+      --success: #059669;
+      --success-bg: #D1FAE5;
+      --warning: #D97706;
+      --warning-bg: #FEF3C7;
+      --danger: #DC2626;
+      --danger-bg: #FEE2E2;
+
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -3px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 22px 45px -12px rgba(2, 132, 199, 0.16), 0 8px 20px -6px rgba(15, 23, 42, 0.08);
+      --shadow-glow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --radius-full: 9999px;
+
+      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      --header-height: 76px;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #070E1A;
+      --bg-secondary: #0F172A;
+      --bg-tertiary: #162238;
+      --bg-card: rgba(15, 23, 42, 0.85);
+      --bg-glass: rgba(15, 23, 42, 0.72);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-color: #1E293B;
+      --border-strong: #334155;
+
+      --med-blue: #38BDF8;
+      --med-blue-dark: #0284C7;
+      --med-blue-light: rgba(56, 189, 248, 0.14);
+      --turquoise: #2DD4BF;
+      --turquoise-bright: #5EEAD4;
+      --turquoise-light: rgba(45, 212, 191, 0.14);
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    img, video {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-secondary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--med-blue), var(--turquoise));
+      border-radius: var(--radius-full);
+    }
+
+    /* Preloader */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, #071326 0%, #0F172A 55%, #06283D 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      color: #FFFFFF;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .pulse-ring {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: rgba(20, 184, 166, 0.16);
+      border: 2px solid var(--turquoise-bright);
+      display: grid;
+      place-items: center;
+      position: relative;
+      animation: pulseBeat 1.6s infinite ease-in-out;
+    }
+    .pulse-ring::after {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      animation: rippleOut 1.6s infinite ease-out;
+    }
+    @keyframes pulseBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    @keyframes rippleOut {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+
+    /* Container & Typography Helpers */
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    @media (min-width: 768px) {
+      .container { padding: 0 32px; }
+    }
+
+    .section {
+      padding: 64px 0;
+    }
+    @media (min-width: 768px) {
+      .section { padding: 88px 0; }
+    }
+
+    .section-alt {
+      background-color: var(--bg-secondary);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: var(--med-blue-light);
+      color: var(--med-blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .eyebrow.turquoise {
+      background: var(--turquoise-light);
+      color: var(--turquoise);
+    }
+
+    .section-header {
+      max-width: 740px;
+      margin-bottom: 44px;
+    }
+    .section-header.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.4vw, 2.75rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, var(--med-blue), var(--turquoise));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-sm {
+      padding: 8px 15px;
+      font-size: 0.84rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--med-blue), var(--med-blue-dark));
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(2, 132, 199, 0.38);
+    }
+    .btn-turquoise {
+      background: linear-gradient(135deg, var(--turquoise), #0D9488);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(20, 184, 166, 0.28);
+    }
+    .btn-turquoise:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(20, 184, 166, 0.38);
+    }
+    .btn-outline {
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+    .btn-outline:hover {
+      border-color: var(--med-blue);
+      color: var(--med-blue);
+      transform: translateY(-1px);
+    }
+    .btn-emergency {
+      background: linear-gradient(135deg, #EF4444, #B91C1C);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+    }
+    .btn-emergency:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(220, 38, 38, 0.42);
+    }
+    .btn-ghost {
+      color: var(--text-secondary);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+    }
+    .btn-ghost:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    /* Cards & Glassmorphism */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: rgba(2, 132, 199, 0.32);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-full);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .badge-blue { background: var(--med-blue-light); color: var(--med-blue); }
+    .badge-turquoise { background: var(--turquoise-light); color: var(--turquoise); }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+
+    /* =====================================================================
+       AUTHENTICATION GATEWAY SCREEN
+       ===================================================================== */
+    #auth-gateway {
+      min-height: 100vh;
+      background: radial-gradient(circle at 12% 18%, rgba(2, 132, 199, 0.16), transparent 42%),
+                  radial-gradient(circle at 88% 82%, rgba(20, 184, 166, 0.16), transparent 45%),
+                  var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      position: relative;
+      z-index: 500;
+    }
+    #auth-gateway.hidden {
+      display: none;
+    }
+    .auth-shell {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: 1fr;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    @media (min-width: 960px) {
+      .auth-shell {
+        grid-template-columns: 1.05fr 1fr;
+      }
+    }
+    .auth-visual {
+      background: linear-gradient(155deg, #07192F 0%, #0C4A6E 55%, #0F766E 100%);
+      color: #FFFFFF;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80") center/cover;
+      opacity: 0.22;
+    }
+    .auth-visual > * {
+      position: relative;
+      z-index: 1;
+    }
+    .auth-panel {
+      padding: 32px 24px;
+    }
+    @media (min-width: 640px) {
+      .auth-panel { padding: 40px 44px; }
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-tertiary);
+      padding: 5px;
+      border-radius: var(--radius-full);
+      margin-bottom: 24px;
+    }
+    .auth-tab {
+      padding: 10px 16px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+    .auth-tab.active {
+      background: var(--bg-primary);
+      color: var(--med-blue);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .form-control {
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      transition: var(--transition);
+    }
+    .form-control.no-icon {
+      padding-left: 14px;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--med-blue);
+      box-shadow: var(--shadow-glow);
+    }
+    .form-control.error {
+      border-color: var(--danger);
+    }
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.78rem;
+      margin-top: 4px;
+      min-height: 18px;
+    }
+    .password-toggle {
+      position: absolute;
+      right: 12px;
+      color: var(--text-muted);
+      padding: 4px;
+    }
+
+    /* =====================================================================
+       MAIN APP SHELL, STICKY HEADER & MOBILE DRAWER
+       ===================================================================== */
+    #main-app {
+      display: none;
+    }
+    #main-app.active {
+      display: block;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+    .header-inner {
+      min-height: var(--header-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--med-blue), var(--turquoise));
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.28);
+    }
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+    .brand-sub {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--turquoise);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 2px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    @media (min-width: 1180px) {
+      .desktop-nav { display: flex; }
+    }
+    .nav-link {
+      padding: 7px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--med-blue);
+      background: var(--med-blue-light);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      display: grid;
+      place-items: center;
+      color: var(--text-primary);
+      position: relative;
+      transition: var(--transition);
+    }
+    .icon-btn:hover {
+      border-color: var(--med-blue);
+      color: var(--med-blue);
+    }
+    .notif-dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: var(--radius-full);
+      background: var(--danger);
+      color: #FFFFFF;
+      font-size: 0.66rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .lang-select {
+      padding: 7px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mobile-menu-btn {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+    }
+    @media (min-width: 1180px) {
+      .mobile-menu-btn { display: none; }
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 450;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+    .mobile-drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: min(360px, 88vw);
+      height: 100vh;
+      background: var(--bg-primary);
+      border-left: 1px solid var(--border-color);
+      z-index: 460;
+      padding: 24px 20px;
+      overflow-y: auto;
+      transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mobile-drawer.open {
+      right: 0;
+    }
+    .mobile-nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+    .mobile-nav-item:hover, .mobile-nav-item.active {
+      background: var(--med-blue-light);
+      color: var(--med-blue);
+    }
+
+    /* Views & Transitions */
+    .view-section {
+      display: none;
+      animation: fadeSlideIn 0.4s ease;
+    }
+    .view-section.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 86vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #071326;
+      color: #FFFFFF;
+    }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-media img, .hero-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(7, 19, 38, 0.9) 0%, rgba(12, 74, 110, 0.72) 52%, rgba(7, 19, 38, 0.45) 100%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 64px 0;
+      max-width: 780px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: #FFFFFF;
+    }
+    .hero p {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      color: #E2E8F0;
+      margin-bottom: 28px;
+      max-width: 640px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .hero-glass-pill {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    @media (min-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .stat-card {
+      padding: 26px 22px;
+      text-align: center;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-num {
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
+      font-weight: 800;
+      background: linear-gradient(120deg, var(--med-blue), var(--turquoise));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Doctor Cards */
+    .doctor-img-box {
+      height: 245px;
+      overflow: hidden;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      position: relative;
+      background: var(--bg-tertiary);
+    }
+    .doctor-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.5s ease;
+    }
+    .card:hover .doctor-img-box img {
+      transform: scale(1.04);
+    }
+    .fav-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .fav-btn.active {
+      color: #EF4444;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+    @media (min-width: 768px) {
+      .filter-bar {
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+      }
+    }
+
+    /* Appointment Stepper */
+    .stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .step-pill {
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+    .step-pill.active {
+      background: var(--med-blue);
+      color: #FFFFFF;
+      border-color: var(--med-blue);
+    }
+    .step-pill.done {
+      background: var(--turquoise-light);
+      color: var(--turquoise);
+      border-color: var(--turquoise);
+    }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .time-slot {
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-primary);
+      font-weight: 600;
+      font-size: 0.86rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .time-slot:hover:not(:disabled) {
+      border-color: var(--med-blue);
+      color: var(--med-blue);
+    }
+    .time-slot.selected {
+      background: var(--med-blue);
+      color: #FFFFFF;
+      border-color: var(--med-blue);
+    }
+    .time-slot:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      text-decoration: line-through;
+      background: var(--bg-tertiary);
+    }
+
+    /* Queue Monitor */
+    .queue-display-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 18px;
+      margin: 24px 0;
+    }
+    .queue-metric {
+      padding: 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      text-align: center;
+    }
+    .queue-big-num {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--med-blue);
+    }
+
+    /* FAQ Accordion */
+    .faq-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .faq-trigger {
+      width: 100%;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .faq-body {
+      display: none;
+      padding: 0 20px 18px;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+    }
+    .faq-item.open .faq-body {
+      display: block;
+    }
+    .faq-item.open .faq-trigger i {
+      transform: rotate(180deg);
+    }
+    .faq-trigger i {
+      transition: transform 0.25s ease;
+    }
+
+    /* Modals & Drawers */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 600;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: fadeSlideIn 0.28s ease;
+    }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-full);
+      background: var(--bg-tertiary);
+      display: grid;
+      place-items: center;
+      z-index: 5;
+    }
+
+    /* Toast Notification Banner */
+    #toast-container {
+      position: fixed;
+      bottom: 86px;
+      right: 20px;
+      z-index: 800;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: min(380px, 90vw);
+    }
+    .toast {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--navy);
+      color: #FFFFFF;
+      border-left: 4px solid var(--turquoise-bright);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    /* Floating Chat Widget */
+    .chat-fab {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 420;
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--med-blue), var(--turquoise));
+      color: #FFFFFF;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      transition: var(--transition);
+    }
+    .chat-fab:hover {
+      transform: scale(1.06);
+    }
+    .chat-window {
+      position: fixed;
+      bottom: 90px;
+      right: 22px;
+      z-index: 430;
+      width: min(370px, calc(100vw - 32px));
+      height: 460px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-window.open {
+      display: flex;
+    }
+    .chat-header {
+      padding: 14px 16px;
+      background: linear-gradient(135deg, var(--med-blue-dark), var(--navy));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chat-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg-secondary);
+    }
+    .chat-bubble {
+      max-width: 84%;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+    }
+    .chat-bubble.bot {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      align-self: flex-start;
+    }
+    .chat-bubble.user {
+      background: var(--med-blue);
+      color: #FFFFFF;
+      align-self: flex-end;
+    }
+
+    /* Back to Top */
+    #back-to-top {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 410;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-full);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      display: none;
+      place-items: center;
+      color: var(--med-blue);
+    }
+    #back-to-top.visible {
+      display: grid;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #071122;
+      color: #CBD5E1;
+      padding: 64px 0 28px;
+      margin-top: 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+    @media (min-width: 640px) {
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1.2fr; }
+    }
+    .footer-link {
+      display: block;
+      padding: 4px 0;
+      font-size: 0.88rem;
+      color: #94A3B8;
+      transition: var(--transition);
+    }
+    .footer-link:hover {
+      color: var(--turquoise-bright);
+      transform: translateX(3px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Preloader -->
+  <div id="preloader" aria-label="Loading Medicare Premium Hospital">
+    <div class="pulse-ring">
+      <i class="fa-solid fa-heart-pulse fa-xl" style="color: var(--turquoise-bright);"></i>
+    </div>
+    <div style="text-align: center;">
+      <div class="brand-font" style="font-size: 1.25rem; font-weight: 800; letter-spacing: 0.04em;">MEDICARE PREMIUM HOSPITAL</div>
+      <div style="font-size: 0.82rem; color: #94A3B8; margin-top: 4px;">Precision Diagnostics &bull; Compassionate Care</div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       AUTHENTICATION & REGISTRATION GATEWAY
+       Backend Integration Note: Replace demo session state with HTTPS REST /
+       OAuth2 / JWT endpoints backed by encrypted credentials & RBAC.
+       Never store raw passwords or PHI in localStorage.
+       ===================================================================== -->
+  <section id="auth-gateway" aria-label="Patient Authentication Gateway">
+    <div class="auth-shell">
+      <div class="auth-visual">
+        <div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 28px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div class="brand-mark"><i class="fa-solid fa-hospital"></i></div>
+              <div>
+                <div class="brand-font" style="font-weight: 800; font-size: 1rem;">MEDICARE PREMIUM HOSPITAL</div>
+                <div style="font-size: 0.72rem; color: #5EEAD4; letter-spacing: 0.08em;">INTERNATIONAL MEDICAL CENTER</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm" style="background: rgba(255,255,255,0.14); color: #fff;" onclick="toggleTheme()">
+              <i class="fa-solid fa-circle-half-stroke"></i> Theme
+            </button>
+          </div>
+          <h1 style="font-size: clamp(1.7rem, 2.8vw, 2.4rem); font-weight: 800; margin-bottom: 14px;">
+            World-Class Healthcare at Your Fingertips.
+          </h1>
+          <p style="color: #CBD5E1; font-size: 0.96rem; max-width: 440px;">
+            Access board-certified specialists, book appointments online, track live clinic queues, and manage wellness checkups in one seamless portal.
+          </p>
+        </div>
+
+        <div style="margin-top: 28px; display: grid; gap: 12px;">
+          <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); padding: 12px 14px; border-radius: 14px; font-size: 0.85rem;">
+            <i class="fa-solid fa-shield-halved" style="color: #5EEAD4; margin-right: 8px;"></i>
+            <strong>Demo Privacy Notice:</strong> Sample accounts &amp; records run in browser memory only. Connect a HIPAA/GDPR-compliant backend before real clinical deployment.
+          </div>
+          <div style="display: flex; gap: 18px; font-size: 0.82rem; color: #E2E8F0;">
+            <span><i class="fa-solid fa-check-circle" style="color: #5EEAD4;"></i> 24/7 Emergency</span>
+            <span><i class="fa-solid fa-check-circle" style="color: #5EEAD4;"></i> 14 Departments</span>
+            <span><i class="fa-solid fa-check-circle" style="color: #5EEAD4;"></i> Live Queue</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-panel">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
+          <div>
+            <h2 style="font-size: 1.45rem; font-weight: 800;" id="auth-heading">Patient Portal Access</h2>
+            <p style="color: var(--text-secondary); font-size: 0.86rem;" id="auth-subheading">Sign in or create an account to enter Medicare Premium Hospital.</p>
+          </div>
+          <select class="lang-select" id="auth-lang-select" aria-label="Language" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+            <option value="uz">UZ</option>
+          </select>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="tab-login" role="tab" onclick="switchAuthTab('login')">Login</button>
+          <button type="button" class="auth-tab" id="tab-register" role="tab" onclick="switchAuthTab('register')">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" onsubmit="handleLoginSubmit(event)" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email Address</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-envelope input-icon"></i>
+              <input type="email" id="login-email" class="form-control" placeholder="patient@medicare-demo.org" value="aziza.karimova@example.com" />
+            </div>
+            <div class="error-msg" id="err-login-email"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="login-password" class="form-control" placeholder="Enter your password" value="Medicare2026!" />
+              <button type="button" class="password-toggle" aria-label="Toggle password visibility" onclick="togglePasswordField('login-password', this)">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+            <div class="error-msg" id="err-login-password"></div>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; font-size: 0.85rem;">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+              <input type="checkbox" id="remember-me" checked />
+              <span>Remember session</span>
+            </label>
+            <button type="button" style="color: var(--med-blue); font-weight: 600;" onclick="openForgotPasswordModal()">Forgot password?</button>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 12px;">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In to Hospital
+          </button>
+
+          <button type="button" class="btn btn-outline" style="width: 100%;" onclick="continueAsGuest()">
+            <i class="fa-solid fa-user-check" style="color: var(--turquoise);"></i> Continue as Guest Demo Patient
+          </button>
+        </form>
+
+        <!-- Registration Form -->
+        <form id="register-form" style="display: none;" onsubmit="handleRegisterSubmit(event)" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="reg-fullname">Full Name</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-user input-icon"></i>
+              <input type="text" id="reg-fullname" class="form-control" placeholder="e.g., Jasur Alimov" />
+            </div>
+            <div class="error-msg" id="err-reg-fullname"></div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr; gap: 12px;" class="sm-two-col">
+            <div class="form-group">
+              <label class="form-label" for="reg-phone">Phone Number</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-phone input-icon"></i>
+                <input type="tel" id="reg-phone" class="form-control" placeholder="+998 90 123 45 67" />
+              </div>
+              <div class="error-msg" id="err-reg-phone"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-email">Email Address</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-envelope input-icon"></i>
+                <input type="email" id="reg-email" class="form-control" placeholder="name@example.com" />
+              </div>
+              <div class="error-msg" id="err-reg-email"></div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="reg-password">Password (min 8 chars, 1 number)</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input type="password" id="reg-password" class="form-control" placeholder="Create strong password" />
+                <button type="button" class="password-toggle" aria-label="Toggle password" onclick="togglePasswordField('reg-password', this)">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+              <div class="error-msg" id="err-reg-password"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-confirm">Confirm Password</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-shield input-icon"></i>
+                <input type="password" id="reg-confirm" class="form-control" placeholder="Re-enter password" />
+              </div>
+              <div class="error-msg" id="err-reg-confirm"></div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-turquoise" style="width: 100%; margin-top: 6px;">
+            <i class="fa-solid fa-user-plus"></i> Create Patient Account &amp; Enter
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MAIN HOSPITAL APPLICATION SHELL
+       ===================================================================== -->
+  <div id="main-app">
+    <!-- Sticky Top Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <button type="button" class="brand-logo" onclick="navigateTo('home')">
+          <span class="brand-mark"><i class="fa-solid fa-staff-snake"></i></span>
+          <span>
+            <span class="brand-title">MEDICARE PREMIUM HOSPITAL</span><br />
+            <span class="brand-sub">International Medical Center</span>
+          </span>
+        </button>
+
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+          <button type="button" class="nav-link active" data-nav="home" data-i18n="nav_home" onclick="navigateTo('home')">Home</button>
+          <button type="button" class="nav-link" data-nav="about" data-i18n="nav_about" onclick="navigateTo('about')">About Hospital</button>
+          <button type="button" class="nav-link" data-nav="doctors" data-i18n="nav_doctors" onclick="navigateTo('doctors')">Doctors</button>
+          <button type="button" class="nav-link" data-nav="departments" data-i18n="nav_departments" onclick="navigateTo('departments')">Departments</button>
+          <button type="button" class="nav-link" data-nav="services" data-i18n="nav_services" onclick="navigateTo('services')">Services</button>
+          <button type="button" class="nav-link" data-nav="appointment" data-i18n="nav_appointment" onclick="navigateTo('appointment')">Online Appointment</button>
+          <button type="button" class="nav-link" data-nav="checkup" data-i18n="nav_checkup" onclick="navigateTo('checkup')">Medical Checkup</button>
+          <button type="button" class="nav-link" data-nav="gallery" data-i18n="nav_gallery" onclick="navigateTo('gallery')">Gallery</button>
+          <button type="button" class="nav-link" data-nav="blog" data-i18n="nav_blog" onclick="navigateTo('blog')">Blog</button>
+          <button type="button" class="nav-link" data-nav="contact" data-i18n="nav_contact" onclick="navigateTo('contact')">Contact</button>
+          <button type="button" class="nav-link" data-nav="portal" data-i18n="nav_portal" onclick="navigateTo('portal')">Patient Portal</button>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-sm btn-outline" style="display: none;" id="header-queue-btn" onclick="navigateTo('queue')">
+            <i class="fa-solid fa-list-ol" style="color: var(--turquoise);"></i> Live Queue
+          </button>
+          <select class="lang-select" id="main-lang-select" aria-label="Select Language" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+            <option value="uz">UZ</option>
+          </select>
+          <button type="button" class="icon-btn" aria-label="Toggle Light or Dark Mode" onclick="toggleTheme()">
+            <i class="fa-solid fa-moon" id="theme-icon"></i>
+          </button>
+          <button type="button" class="icon-btn" aria-label="Open Notification Center" onclick="openNotificationModal()">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notif-dot" id="notif-badge">3</span>
+          </button>
+          <button type="button" class="mobile-menu-btn" aria-label="Open Navigation Menu" onclick="toggleMobileDrawer(true)">
+            <i class="fa-solid fa-bars fa-lg"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer-backdrop" id="mobile-backdrop" onclick="toggleMobileDrawer(false)"></div>
+    <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--border-color); margin-bottom: 8px;">
+        <span class="brand-font" style="font-weight: 800; font-size: 0.95rem;">MEDICARE MENU</span>
+        <button type="button" class="icon-btn" aria-label="Close Menu" onclick="toggleMobileDrawer(false)">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <button type="button" class="mobile-nav-item" data-nav="home" onclick="mobileNav('home')"><span><i class="fa-solid fa-house" style="width: 24px; color: var(--med-blue);"></i> Home</span><i class="fa-solid fa-chevron-right fa-xs"></i></button>
+      <button type="button" class="mobile-nav-item" data-nav="about" onclick="mobileNav('about')"><span><i class="fa-solid fa-building-flag" style="width: 24px; color: var(--med-blue);"></i> About Hospital</span><i class="fa-solid fa-chevron-right fa-xs"></i></button>
+      <button type="button" class="mobile-nav-item" data-nav="doctors" onclick="mobileNav('doctors')"><span><i class="fa-solid fa-user-doctor" style="width: 24px; color: var(--med-blue);"></i> Doctors</span><i class="fa-solid fa-chevron-right fa-xs"></i></button>
+      <button type="button" class="mobile-nav-item" data-nav="departments" onclick="mobileNav('departments')"><span><i class="fa-solid fa-stethoscope" style="width: 24px; color: var(--med-blue);"></i> Departments</span><i class="fa-solid fa-chevron-right fa-xs"></i></button>
+      <button type="button" class="mobile-nav-item" data-nav="services" onclick="mobileNav('services')"><span><i class="fa-solid fa-microscope" style="width: 24px; color: var(--med-blue);"></i> Services</span><i class="fa-solid fa-chevron-right fa-xs"></i></button>
+      <button type="button" class="mobile-nav-item" data-nav="appointment" onclick="mobileNav('appointment')"><span><i class="fa-solid fa-calendar-check" style="width: 24px; color: var(--med-blue);"></i> Online Appointment</span><i class="fa-solid fa-chevron-right fa-xs"></i></button>
+      <button type="button" class="mobile-nav-item" data-nav="checkup" onclick="mobileNav('checkup')"><span><i class="fa-solid fa-heart-circle-check" style="width: 24px; color: var(--med-blue);"></i> Medical Checkup</span><i class="fa-solid fa-chevron-right fa-xs"></i></button>
+      <button type="button" class="mobile-nav-item" data-nav="queue" onclick="mobileNav('queue')"><span><i class="fa-solid fa-list-ol" style="width: 24px; color: var(--turquoise);"></i> Live Queue</span><i class="fa-solid fa-chevron-right fa-xs"></i></button>
+      <button type="button" class="mobile-nav-item" data-nav="gallery" onclick="mobileNav('gallery')"><span><i class="fa-solid fa-photo-film" style="width: 24px; color: var(--med-blue);"></i> Gallery</span><i class="fa-solid fa-chevron-right fa-xs"></i></button>
+      <button type="button" class="mobile-nav-item" data-nav="blog" onclick="mobileNav('blog')"><span><i class="fa-solid fa-newspaper" style="width: 24px; color: var(--med-blue);"></i> Blog</span><i class="fa-solid fa-chevron-right fa-xs"></i></button>
+      <button type="button" class="mobile-nav-item" data-nav="contact" onclick="mobileNav('contact')"><span><i class="fa-solid fa-location-dot" style="width: 24px; color: var(--med-blue);"></i> Contact</span><i class="fa-solid fa-chevron-right fa-xs"></i></button>
+      <button type="button" class="mobile-nav-item" data-nav="portal" onclick="mobileNav('portal')"><span><i class="fa-solid fa-id-card-clip" style="width: 24px; color: var(--turquoise);"></i> Patient Portal</span><i class="fa-solid fa-chevron-right fa-xs"></i></button>
+      <button type="button" class="btn btn-emergency" style="margin-top: 12px; width: 100%;" onclick="mobileNav('emergency')">
+        <i class="fa-solid fa-truck-medical"></i> 24/7 Emergency Assistance
+      </button>
+    </aside>
+
+    <!-- ===================================================================
+         VIEW 1: HOME
+         =================================================================== -->
+    <main id="view-home" class="view-section active">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-media">
+          <img id="hero-bg-img" src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1800&q=85" alt="Medicare Premium Hospital architectural atrium" onerror="this.src='https://placehold.co/1600x900/0F172A/38BDF8?text=Medicare+Premium+Hospital'" />
+          <video id="hero-bg-video" autoplay muted loop playsinline style="display: none;" poster="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1600&q=80">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-modern-hospital-corridor-with-medical-staff-44329-large.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px;">
+            <span class="eyebrow turquoise" style="margin-bottom: 0;"><i class="fa-solid fa-award"></i> JCI-Accredited International Standard</span>
+            <button type="button" class="btn btn-sm" style="background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.25);" onclick="toggleHeroVideo()">
+              <i class="fa-solid fa-video" id="hero-media-icon"></i> <span id="hero-media-label">Switch to Motion View</span>
+            </button>
+          </div>
+          <h1 data-i18n="hero_title">Advanced Medicine. <span class="gradient-text">Human Compassion.</span></h1>
+          <p data-i18n="hero_desc">
+            Medicare Premium Hospital unites AI-assisted diagnostics, minimally invasive surgical suites, and renowned multidisciplinary specialists under one serene roof.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" onclick="navigateTo('appointment')">
+              <i class="fa-solid fa-calendar-plus"></i> <span data-i18n="cta_book">Book Appointment</span>
+            </button>
+            <button type="button" class="btn btn-turquoise" onclick="navigateTo('doctors')">
+              <i class="fa-solid fa-user-doctor"></i> <span data-i18n="cta_doctors">Explore Doctors</span>
+            </button>
+            <button type="button" class="btn btn-emergency" onclick="navigateTo('emergency')">
+              <i class="fa-solid fa-truck-medical"></i> <span data-i18n="cta_emergency">Emergency Contact</span>
+            </button>
+          </div>
+          <div class="hero-highlights">
+            <div class="hero-glass-pill">
+              <i class="fa-solid fa-clock fa-lg" style="color: #5EEAD4;"></i>
+              <div><strong>24/7 Trauma &amp; ICU</strong><br /><span style="font-size: 0.76rem; color: #CBD5E1;">Rapid response teams</span></div>
+            </div>
+            <div class="hero-glass-pill" style="cursor: pointer;" onclick="navigateTo('queue')">
+              <i class="fa-solid fa-list-ol fa-lg" style="color: #38BDF8;"></i>
+              <div><strong>Live Queue Tracker</strong><br /><span style="font-size: 0.76rem; color: #CBD5E1;">Check real-time wait</span></div>
+            </div>
+            <div class="hero-glass-pill" style="cursor: pointer;" onclick="navigateTo('checkup')">
+              <i class="fa-solid fa-heart-pulse fa-lg" style="color: #5EEAD4;"></i>
+              <div><strong>Executive Checkups</strong><br /><span style="font-size: 0.76rem; color: #CBD5E1;">Same-day diagnostics</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Animated Statistics -->
+      <section class="section" style="padding-top: 48px; padding-bottom: 48px;">
+        <div class="container">
+          <div class="stats-grid reveal">
+            <div class="stat-card">
+              <div class="stat-num" data-count="185">0</div>
+              <div style="font-weight: 700; margin-top: 6px;">Board-Certified Doctors</div>
+              <div style="font-size: 0.82rem; color: var(--text-muted);">International fellowships &amp; research</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" data-count="420000">0</div>
+              <div style="font-weight: 700; margin-top: 6px;">Patients Served</div>
+              <div style="font-size: 0.82rem; color: var(--text-muted);">99.2% patient satisfaction score</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" data-count="14">0</div>
+              <div style="font-weight: 700; margin-top: 6px;">Medical Departments</div>
+              <div style="font-size: 0.82rem; color: var(--text-muted);">Integrated clinical centers</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" data-count="22">0</div>
+              <div style="font-weight: 700; margin-top: 6px;">Years of Excellence</div>
+              <div style="font-size: 0.82rem; color: var(--text-muted);">Pioneering clinical care since 2004</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Doctors -->
+      <section class="section section-alt">
+        <div class="container">
+          <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 36px;">
+            <div>
+              <span class="eyebrow"><i class="fa-solid fa-user-md"></i> Distinguished Specialists</span>
+              <h2 class="section-title" style="margin-bottom: 6px;">Featured Physicians</h2>
+              <p class="section-subtitle">Consult leading clinicians across cardiology, neurology, pediatrics, and surgery.</p>
+            </div>
+            <button type="button" class="btn btn-outline" onclick="navigateTo('doctors')">
+              All Doctors <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+          <div class="grid-4 reveal" id="home-featured-doctors"></div>
+        </div>
+      </section>
+
+      <!-- Medical Departments Highlights -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header center">
+            <span class="eyebrow turquoise"><i class="fa-solid fa-hospital-user"></i> Centers of Excellence</span>
+            <h2 class="section-title">Specialized Medical Departments</h2>
+            <p class="section-subtitle">14 dedicated departments equipped with next-generation imaging, surgical robotics, and personalized care protocols.</p>
+          </div>
+          <div class="grid-3 reveal" id="home-featured-departments"></div>
+          <div style="text-align: center; margin-top: 32px;">
+            <button type="button" class="btn btn-primary" onclick="navigateTo('departments')">
+              Explore All 14 Departments <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Services -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow"><i class="fa-solid fa-notes-medical"></i> Diagnostics &amp; Care</span>
+            <h2 class="section-title">Popular Medical Services</h2>
+            <p class="section-subtitle">Transparent pricing, rapid digital reporting, and precision imaging.</p>
+          </div>
+          <div class="grid-4 reveal" id="home-popular-services"></div>
+          <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px;">
+            <button type="button" class="btn btn-outline" onclick="navigateTo('services')">Full Services &amp; Pricing</button>
+            <button type="button" class="btn btn-turquoise" onclick="navigateTo('checkup')">Preventive Checkup Packages</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Patient Testimonials -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header center">
+            <span class="eyebrow turquoise"><i class="fa-solid fa-star"></i> Patient Stories</span>
+            <h2 class="section-title">Trusted by Families &amp; Global Patients</h2>
+          </div>
+          <div class="grid-3 reveal">
+            <div class="card" style="padding: 24px;">
+              <div style="color: #F59E0B; margin-bottom: 10px;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 16px;">"From online slot booking to live queue updates and Dr. Vance's thorough cardiac evaluation, every detail felt calm, punctual, and deeply attentive."</p>
+              <div style="font-weight: 700;">Elena Rostova</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Cardiology &bull; Executive Checkup</div>
+            </div>
+            <div class="card" style="padding: 24px;">
+              <div style="color: #F59E0B; margin-bottom: 10px;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 16px;">"The Pediatrics wing feels like a bright modern conservatory. Our son was completely at ease during his consultation and ultrasound."</p>
+              <div style="font-weight: 700;">Rustam &amp; Nilufar Saidov</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Pediatrics &amp; Ultrasound</div>
+            </div>
+            <div class="card" style="padding: 24px;">
+              <div style="color: #F59E0B; margin-bottom: 10px;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 16px;">"My 3T MRI report was explained clearly on the same afternoon. Cleanest medical facility and most organized reception I have visited."</p>
+              <div style="font-weight: 700;">Marcus Lindqvist</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Neurology &amp; 3T MRI</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery Preview & Latest Medical News -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="grid-2 reveal">
+            <div>
+              <span class="eyebrow"><i class="fa-solid fa-images"></i> Inside Medicare</span>
+              <h3 style="font-size: 1.65rem; font-weight: 800; margin-bottom: 12px;">Hospital Suites &amp; Technology</h3>
+              <p style="color: var(--text-secondary); margin-bottom: 18px; font-size: 0.94rem;">Explore our serene patient suites, hybrid operating theatres, and high-field diagnostic imaging rooms.</p>
+              <div class="grid-2" style="gap: 14px; margin-bottom: 18px;">
+                <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=700&q=80" alt="Hospital modern interior" style="height: 155px; width: 100%; object-fit: cover; border-radius: 14px;" onerror="this.src='https://placehold.co/600x400/0284C7/FFFFFF?text=Hospital+Interior'" />
+                <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=700&q=80" alt="Surgical operating suite" style="height: 155px; width: 100%; object-fit: cover; border-radius: 14px;" onerror="this.src='https://placehold.co/600x400/14B8A6/FFFFFF?text=Operating+Suite'" />
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="navigateTo('gallery')">Open Full Gallery &amp; Videos <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <div>
+              <span class="eyebrow turquoise"><i class="fa-solid fa-newspaper"></i> Latest Medical News</span>
+              <h3 style="font-size: 1.65rem; font-weight: 800; margin-bottom: 12px;">Health Insights &amp; Research</h3>
+              <div id="home-blog-preview" style="display: grid; gap: 12px; margin-bottom: 18px;"></div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="navigateTo('blog')">Read All Articles <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ & Contact Strip -->
+      <section class="section">
+        <div class="container">
+          <div class="grid-2 reveal">
+            <div>
+              <span class="eyebrow"><i class="fa-solid fa-circle-question"></i> Quick Answers</span>
+              <h3 style="font-size: 1.65rem; font-weight: 800; margin-bottom: 16px;">Frequently Asked Questions</h3>
+              <div id="home-faq-list"></div>
+            </div>
+            <div class="card" style="padding: 28px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(150deg, var(--med-blue-light), var(--turquoise-light));">
+              <div>
+                <span class="badge badge-blue" style="margin-bottom: 12px;"><i class="fa-solid fa-headset"></i> Concierge &amp; Location</span>
+                <h3 style="font-size: 1.65rem; font-weight: 800; margin-bottom: 10px;">Need Immediate Guidance?</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">Our medical concierge team assists with specialist matching, international insurance pre-authorization, and same-day checkups.</p>
+                <div style="display: grid; gap: 10px; font-size: 0.92rem; margin-bottom: 22px;">
+                  <div><i class="fa-solid fa-location-dot" style="color: var(--med-blue); width: 22px;"></i> 148 Wellness Boulevard, Medical District</div>
+                  <div><i class="fa-solid fa-phone" style="color: var(--med-blue); width: 22px;"></i> +998 71 200 45 90 (Reception)</div>
+                  <div><i class="fa-solid fa-truck-medical" style="color: var(--danger); width: 22px;"></i> <strong>Emergency Hotline:</strong> +998 71 200 09 11</div>
+                  <div><i class="fa-solid fa-envelope" style="color: var(--med-blue); width: 22px;"></i> care@medicare-hospital.example</div>
+                </div>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <button type="button" class="btn btn-primary" onclick="navigateTo('contact')">Contact &amp; Map</button>
+                <button type="button" class="btn btn-outline" onclick="toggleChatWindow(true)"><i class="fa-solid fa-comment-medical"></i> Live Chat</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         VIEW 2: ABOUT HOSPITAL
+         =================================================================== -->
+    <main id="view-about" class="view-section">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow"><i class="fa-solid fa-building-flag"></i> About Medicare Premium Hospital</span>
+            <h1 class="section-title">Pioneering Evidence-Based Healthcare Since 2004</h1>
+            <p class="section-subtitle">Designed around clinical precision, calm healing environments, and transparent patient partnership.</p>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 48px;">
+            <div class="card" style="padding: 28px;">
+              <span class="badge badge-blue" style="margin-bottom: 10px;">Our History &amp; Mission</span>
+              <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 10px;">From Specialty Clinic to International Center</h2>
+              <p style="color: var(--text-secondary); margin-bottom: 12px;">Founded in 2004 with a single cardiac and diagnostic wing, Medicare Premium Hospital has grown into a 320-bed multidisciplinary institution serving patients from 35+ countries.</p>
+              <p style="color: var(--text-secondary);"><strong>Mission:</strong> Deliver accurate, ethical, and compassionate medicine powered by modern diagnostics and multidisciplinary teamwork.</p>
+            </div>
+            <div class="card" style="padding: 28px;">
+              <span class="badge badge-turquoise" style="margin-bottom: 10px;">Vision &amp; Core Values</span>
+              <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 10px;">Setting the Benchmark for Patient Trust</h2>
+              <p style="color: var(--text-secondary); margin-bottom: 12px;"><strong>Vision:</strong> Lead regional clinical innovation in preventive longevity, minimally invasive surgery, and digital patient care.</p>
+              <ul style="list-style: none; display: grid; gap: 8px; color: var(--text-secondary); font-size: 0.92rem;">
+                <li><i class="fa-solid fa-check" style="color: var(--turquoise); margin-right: 8px;"></i> Clinical integrity &amp; second-opinion boards</li>
+                <li><i class="fa-solid fa-check" style="color: var(--turquoise); margin-right: 8px;"></i> Zero-rush consultation standards</li>
+                <li><i class="fa-solid fa-check" style="color: var(--turquoise); margin-right: 8px;"></i> Continuous infection-control &amp; safety audits</li>
+              </ul>
+            </div>
+          </div>
+
+          <h2 style="font-size: 1.65rem; font-weight: 800; margin-bottom: 20px;">Medical Technologies &amp; Leadership</h2>
+          <div class="grid-3" style="margin-bottom: 48px;">
+            <div class="card" style="padding: 22px;">
+              <i class="fa-solid fa-magnet fa-xl" style="color: var(--med-blue); margin-bottom: 12px;"></i>
+              <h3 style="font-weight: 700; margin-bottom: 6px;">3.0 Tesla Wide-Bore MRI</h3>
+              <p style="color: var(--text-secondary); font-size: 0.9rem;">High-resolution neurological, musculoskeletal, and cardiac imaging with quiet acoustic suites.</p>
+            </div>
+            <div class="card" style="padding: 22px;">
+              <i class="fa-solid fa-x-ray fa-xl" style="color: var(--turquoise); margin-bottom: 12px;"></i>
+              <h3 style="font-weight: 700; margin-bottom: 6px;">256-Slice Low-Dose CT</h3>
+              <p style="color: var(--text-secondary); font-size: 0.9rem;">Sub-second coronary and full-body scans with up to 75% radiation reduction.</p>
+            </div>
+            <div class="card" style="padding: 22px;">
+              <i class="fa-solid fa-robot fa-xl" style="color: var(--med-blue); margin-bottom: 12px;"></i>
+              <h3 style="font-weight: 700; margin-bottom: 6px;">Hybrid Surgical Suites</h3>
+              <p style="color: var(--text-secondary); font-size: 0.9rem;">Integrated intraoperative imaging and laparoscopic precision for faster recovery.</p>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 28px;">
+            <span class="badge badge-success" style="margin-bottom: 10px;"><i class="fa-solid fa-trophy"></i> Certifications, Awards &amp; Achievements</span>
+            <div class="grid-4" style="margin-top: 14px;">
+              <div><strong>JCI Gold Seal</strong><p style="font-size: 0.85rem; color: var(--text-secondary);">International patient safety &amp; quality accreditation.</p></div>
+              <div><strong>ISO 15189 Lab</strong><p style="font-size: 0.85rem; color: var(--text-secondary);">Accredited clinical pathology &amp; molecular diagnostics.</p></div>
+              <div><strong>Excellence in Cardiology</strong><p style="font-size: 0.85rem; color: var(--text-secondary);">2025 Regional Healthcare Innovation Award.</p></div>
+              <div><strong>Green Hospital Award</strong><p style="font-size: 0.85rem; color: var(--text-secondary);">Energy-efficient architecture &amp; clean air standards.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         VIEW 3: DOCTORS DIRECTORY + DETAILED PROFILE VIEW
+         =================================================================== -->
+    <main id="view-doctors" class="view-section">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow"><i class="fa-solid fa-user-doctor"></i> Medical Specialists</span>
+            <h1 class="section-title">Doctors Directory</h1>
+            <p class="section-subtitle">Filter by specialist name, department specialty, clinical experience, or availability day.</p>
+          </div>
+
+          <div class="card filter-bar">
+            <div class="input-wrap">
+              <i class="fa-solid fa-magnifying-glass input-icon"></i>
+              <input type="search" id="doc-search-input" class="form-control" placeholder="Search doctor name, specialty, or language..." oninput="renderDoctorsDirectory()" />
+            </div>
+            <select id="doc-specialty-filter" class="form-control no-icon" onchange="renderDoctorsDirectory()">
+              <option value="ALL">All Specialties</option>
+            </select>
+            <select id="doc-exp-filter" class="form-control no-icon" onchange="renderDoctorsDirectory()">
+              <option value="ALL">Any Experience</option>
+              <option value="5">5+ Years Experience</option>
+              <option value="10">10+ Years Experience</option>
+              <option value="15">15+ Years Experience</option>
+            </select>
+            <select id="doc-day-filter" class="form-control no-icon" onchange="renderDoctorsDirectory()">
+              <option value="ALL">Any Working Day</option>
+              <option value="Mon">Monday</option>
+              <option value="Tue">Tuesday</option>
+              <option value="Wed">Wednesday</option>
+              <option value="Thu">Thursday</option>
+              <option value="Fri">Friday</option>
+              <option value="Sat">Saturday</option>
+            </select>
+          </div>
+
+          <div class="grid-3" id="doctors-directory-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         VIEW 4: MEDICAL DEPARTMENTS (ALL 14 DEPARTMENTS)
+         =================================================================== -->
+    <main id="view-departments" class="view-section">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow turquoise"><i class="fa-solid fa-hospital"></i> 14 Specialized Units</span>
+            <h1 class="section-title">Medical Departments</h1>
+            <p class="section-subtitle">Select any department to inspect its equipment, services, specialists, or book a visit directly.</p>
+          </div>
+
+          <div id="department-detail-banner" style="display: none; margin-bottom: 32px;"></div>
+          <div class="grid-3" id="departments-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         VIEW 5: MEDICAL SERVICES
+         =================================================================== -->
+    <main id="view-services" class="view-section">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow"><i class="fa-solid fa-notes-medical"></i> Clinical &amp; Diagnostic Catalog</span>
+            <h1 class="section-title">Medical Services &amp; Transparent Pricing</h1>
+            <p class="section-subtitle">All diagnostic procedures and consultations include digital specialist reports in your Patient Portal.</p>
+          </div>
+          <div class="grid-2" id="services-catalog-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         VIEW 6: ONLINE APPOINTMENT BOOKING SYSTEM (8 STEPS)
+         =================================================================== -->
+    <main id="view-appointment" class="view-section">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow turquoise"><i class="fa-solid fa-calendar-check"></i> Instant Scheduling</span>
+            <h1 class="section-title">Online Appointment Booking</h1>
+            <p class="section-subtitle">Complete steps 1 through 8 to reserve a confirmed slot. Already booked slots are automatically blocked.</p>
+          </div>
+
+          <div class="stepper" id="booking-stepper">
+            <span class="step-pill active" id="step-pill-1">1. Department</span>
+            <span class="step-pill" id="step-pill-2">2. Doctor</span>
+            <span class="step-pill" id="step-pill-3">3. Date</span>
+            <span class="step-pill" id="step-pill-4">4. Time Slot</span>
+            <span class="step-pill" id="step-pill-5">5-7. Patient &amp; Reason</span>
+            <span class="step-pill" id="step-pill-8">8. Confirm</span>
+          </div>
+
+          <div class="grid-2" style="align-items: start;">
+            <div class="card" style="padding: 26px;">
+              <form id="appointment-booking-form" onsubmit="confirmAppointmentBooking(event)" novalidate>
+                <!-- Step 1 -->
+                <div class="form-group">
+                  <label class="form-label" for="appt-dept">1. Select Medical Department</label>
+                  <select id="appt-dept" class="form-control no-icon" onchange="onApptDeptChange()"></select>
+                  <div class="error-msg" id="err-appt-dept"></div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="form-group">
+                  <label class="form-label" for="appt-doctor">2. Select Doctor</label>
+                  <select id="appt-doctor" class="form-control no-icon" onchange="onApptDoctorOrDateChange()"></select>
+                  <div class="error-msg" id="err-appt-doctor"></div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="form-group">
+                  <label class="form-label" for="appt-date">3. Select Appointment Date</label>
+                  <input type="date" id="appt-date" class="form-control no-icon" onchange="onApptDoctorOrDateChange()" />
+                  <div class="error-msg" id="err-appt-date"></div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="form-group">
+                  <label class="form-label">4. Select Available Time Slot</label>
+                  <div class="slot-grid" id="appt-time-slots"></div>
+                  <div class="error-msg" id="err-appt-time"></div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="form-group">
+                  <label class="form-label" for="appt-patient-name">5. Patient Full Name</label>
+                  <input type="text" id="appt-patient-name" class="form-control no-icon" placeholder="Full name" oninput="updateBookingSummary()" />
+                  <div class="error-msg" id="err-appt-name"></div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="form-group">
+                  <label class="form-label" for="appt-phone">6. Phone Number</label>
+                  <input type="tel" id="appt-phone" class="form-control no-icon" placeholder="+998 90 123 45 67" oninput="updateBookingSummary()" />
+                  <div class="error-msg" id="err-appt-phone"></div>
+                </div>
+
+                <!-- Step 7 -->
+                <div class="form-group">
+                  <label class="form-label" for="appt-reason">7. Reason for the Visit</label>
+                  <textarea id="appt-reason" rows="3" class="form-control no-icon" placeholder="Describe symptoms, checkup goals, or questions for the doctor..." oninput="updateBookingSummary()"></textarea>
+                  <div class="error-msg" id="err-appt-reason"></div>
+                </div>
+
+                <!-- Step 8 -->
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                  <i class="fa-solid fa-check-double"></i> 8. Confirm Appointment
+                </button>
+              </form>
+            </div>
+
+            <!-- Live Summary & Confirmation Card -->
+            <div style="display: grid; gap: 20px;">
+              <div class="card" style="padding: 26px;">
+                <span class="badge badge-blue" style="margin-bottom: 10px;">Appointment Summary</span>
+                <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 14px;">Visit Preview</h3>
+                <div id="booking-summary-box" style="display: grid; gap: 10px; font-size: 0.92rem; color: var(--text-secondary);"></div>
+              </div>
+
+              <div id="booking-confirmation-card" class="card" style="display: none; padding: 26px; border: 2px solid var(--turquoise); background: var(--turquoise-light);"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         VIEW 7: MEDICAL CHECKUP PACKAGES
+         =================================================================== -->
+    <main id="view-checkup" class="view-section">
+      <section class="section">
+        <div class="container">
+          <div class="section-header center">
+            <span class="eyebrow turquoise"><i class="fa-solid fa-heart-circle-check"></i> Preventive Longevity</span>
+            <h1 class="section-title">Comprehensive Medical Checkup Packages</h1>
+            <p class="section-subtitle">Curated multi-test diagnostic programs completed in a single morning with a physician summary review.</p>
+          </div>
+          <div class="grid-2" id="checkup-packages-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         VIEW 8: LIVE QUEUE TRACKING
+         =================================================================== -->
+    <main id="view-queue" class="view-section">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px;">
+              <span class="eyebrow turquoise" style="margin-bottom: 0;"><i class="fa-solid fa-tower-broadcast"></i> Live Queue Monitor</span>
+              <span class="badge badge-warning"><i class="fa-solid fa-flask"></i> Simulated Demo Queue Data</span>
+            </div>
+            <h1 class="section-title">Real-Time Clinic Queue Status</h1>
+            <p class="section-subtitle">
+              <strong>Demo Notice:</strong> Queue progression below is simulated in the browser for demonstration. In production, connect WebSockets / Server-Sent Events to the hospital EHR queue engine.
+            </p>
+          </div>
+
+          <div class="card" style="padding: 28px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
+              <div>
+                <div style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">ACTIVE CONSULTATION ROOM</div>
+                <h2 style="font-size: 1.4rem; font-weight: 800;" id="queue-room-title">Cardiology Suite B-204 &bull; Dr. Elena Vance, MD</h2>
+              </div>
+              <span class="badge badge-success" id="queue-doctor-status"><i class="fa-solid fa-circle-dot"></i> Doctor In Consultation</span>
+            </div>
+
+            <div class="queue-display-grid">
+              <div class="queue-metric">
+                <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">CURRENT QUEUE NUMBER</div>
+                <div class="queue-big-num" id="q-current-num">A-104</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">Now being seen</div>
+              </div>
+              <div class="queue-metric">
+                <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">YOUR QUEUE NUMBER</div>
+                <div class="queue-big-num" style="color: var(--turquoise);" id="q-user-num">A-108</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;" id="q-appt-status">Confirmed &bull; On Time</div>
+              </div>
+              <div class="queue-metric">
+                <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">PATIENTS AHEAD</div>
+                <div class="queue-big-num" id="q-ahead-count">3</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">Estimated consult pace: ~10 min</div>
+              </div>
+              <div class="queue-metric">
+                <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">ESTIMATED WAITING TIME</div>
+                <div class="queue-big-num" id="q-eta-mins">30 min</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">Updates automatically</div>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <button type="button" class="btn btn-primary" onclick="simulateQueueAdvance()">
+                <i class="fa-solid fa-forward-step"></i> Simulate Next Patient Called
+              </button>
+              <button type="button" class="btn btn-turquoise" onclick="resetDemoQueue()">
+                <i class="fa-solid fa-rotate-left"></i> Reset Queue Demo
+              </button>
+              <button type="button" class="btn btn-outline" onclick="requestBrowserNotifPermission()">
+                <i class="fa-regular fa-bell"></i> Enable Browser Alerts
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         VIEW 9: GALLERY & VIDEOS
+         =================================================================== -->
+    <main id="view-gallery" class="view-section">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow"><i class="fa-solid fa-photo-film"></i> Visual Tour</span>
+            <h1 class="section-title">Hospital Gallery &amp; Media</h1>
+            <p class="section-subtitle">Click any photograph to open the lightbox or play hospital introduction and department clips.</p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px;" id="gallery-filter-buttons">
+            <button type="button" class="btn btn-sm btn-primary" data-gcat="ALL" onclick="filterGallery('ALL', this)">All Media</button>
+            <button type="button" class="btn btn-sm btn-outline" data-gcat="Interior" onclick="filterGallery('Interior', this)">Interior</button>
+            <button type="button" class="btn btn-sm btn-outline" data-gcat="Doctors" onclick="filterGallery('Doctors', this)">Doctors</button>
+            <button type="button" class="btn btn-sm btn-outline" data-gcat="Equipment" onclick="filterGallery('Equipment', this)">Medical Equipment</button>
+            <button type="button" class="btn btn-sm btn-outline" data-gcat="Operating Room" onclick="filterGallery('Operating Room', this)">Operating Room</button>
+            <button type="button" class="btn btn-sm btn-outline" data-gcat="Reception" onclick="filterGallery('Reception', this)">Reception</button>
+            <button type="button" class="btn btn-sm btn-outline" data-gcat="Patient Rooms" onclick="filterGallery('Patient Rooms', this)">Patient Rooms</button>
+            <button type="button" class="btn btn-sm btn-outline" data-gcat="Videos" onclick="filterGallery('Videos', this)">Videos</button>
+          </div>
+
+          <div class="grid-3" id="gallery-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         VIEW 10: BLOG & MEDICAL NEWS
+         =================================================================== -->
+    <main id="view-blog" class="view-section">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow turquoise"><i class="fa-solid fa-newspaper"></i> Medical Journal &amp; News</span>
+            <h1 class="section-title">Health Articles, News &amp; Doctor Interviews</h1>
+            <p class="section-subtitle">Evidence-based guidance written and reviewed by Medicare Premium Hospital clinicians.</p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px;" id="blog-filter-buttons">
+            <button type="button" class="btn btn-sm btn-primary" onclick="filterBlog('ALL', this)">All Articles</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="filterBlog('Health Articles', this)">Health Articles</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="filterBlog('Medical Recommendations', this)">Recommendations</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="filterBlog('Hospital News', this)">Hospital News</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="filterBlog('Doctor Interviews', this)">Doctor Interviews</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="filterBlog('Healthy Lifestyle', this)">Healthy Lifestyle</button>
+          </div>
+
+          <div class="grid-3" id="blog-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         VIEW 11: CONTACT & LOCATION
+         =================================================================== -->
+    <main id="view-contact" class="view-section">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow"><i class="fa-solid fa-location-dot"></i> Get in Touch</span>
+            <h1 class="section-title">Contact &amp; Hospital Location</h1>
+            <p class="section-subtitle">Visit our main medical campus or send a message to our patient relations desk.</p>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 32px;">
+            <div class="card" style="padding: 26px;">
+              <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 16px;">Send Us a Message</h2>
+              <form id="contact-form" onsubmit="handleContactSubmit(event)" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="contact-name">Your Name</label>
+                  <input type="text" id="contact-name" class="form-control no-icon" placeholder="Full name" />
+                  <div class="error-msg" id="err-contact-name"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contact-email">Email Address</label>
+                  <input type="email" id="contact-email" class="form-control no-icon" placeholder="you@example.com" />
+                  <div class="error-msg" id="err-contact-email"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contact-topic">Topic</label>
+                  <select id="contact-topic" class="form-control no-icon">
+                    <option>General Inquiry</option>
+                    <option>International Patient Desk</option>
+                    <option>Insurance &amp; Billing</option>
+                    <option>Feedback &amp; Care Quality</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contact-msg">Message</label>
+                  <textarea id="contact-msg" rows="4" class="form-control no-icon" placeholder="How can we help you?"></textarea>
+                  <div class="error-msg" id="err-contact-msg"></div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                  <i class="fa-solid fa-paper-plane"></i> Send Inquiry
+                </button>
+              </form>
+            </div>
+
+            <div style="display: grid; gap: 20px;">
+              <div class="card" style="padding: 24px;">
+                <h3 style="font-weight: 800; margin-bottom: 12px;">Campus Details &amp; Hours</h3>
+                <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 8px;"><i class="fa-solid fa-location-dot" style="color: var(--med-blue); width: 20px;"></i> 148 Wellness Boulevard, Medical District</p>
+                <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 8px;"><i class="fa-solid fa-phone" style="color: var(--med-blue); width: 20px;"></i> Main Reception: +998 71 200 45 90</p>
+                <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 8px;"><i class="fa-solid fa-envelope" style="color: var(--med-blue); width: 20px;"></i> care@medicare-hospital.example</p>
+                <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 14px;"><i class="fa-solid fa-clock" style="color: var(--turquoise); width: 20px;"></i> Outpatient: Mon–Sat 07:30–21:00 &bull; Emergency: 24/7</p>
+                <div style="display: flex; gap: 10px;">
+                  <a href="#social-instagram" class="icon-btn" aria-label="Instagram" onclick="event.preventDefault(); showToast('Opened Medicare Premium Hospital Instagram preview.');"><i class="fa-brands fa-instagram"></i></a>
+                  <a href="#social-telegram" class="icon-btn" aria-label="Telegram" onclick="event.preventDefault(); showToast('Opened Medicare Premium Hospital Telegram channel preview.');"><i class="fa-brands fa-telegram"></i></a>
+                  <a href="#social-linkedin" class="icon-btn" aria-label="LinkedIn" onclick="event.preventDefault(); showToast('Opened Medicare Premium Hospital LinkedIn profile preview.');"><i class="fa-brands fa-linkedin-in"></i></a>
+                  <a href="#social-youtube" class="icon-btn" aria-label="YouTube" onclick="event.preventDefault(); showToast('Opened Medicare Premium Hospital YouTube channel preview.');"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+              </div>
+
+              <!-- Interactive Campus Map Card -->
+              <div class="card" style="padding: 22px; background: linear-gradient(145deg, #0C4A6E, #0F172A); color: #FFFFFF;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                  <span class="badge badge-turquoise"><i class="fa-solid fa-map-pin"></i> Interactive Campus Locator</span>
+                  <span style="font-size: 0.78rem; color: #CBD5E1;">41.3111° N, 69.2797° E</span>
+                </div>
+                <div style="border-radius: 14px; padding: 18px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); margin-bottom: 14px;">
+                  <div style="font-weight: 700; margin-bottom: 8px;" id="map-pin-label">Main Entrance &bull; Gate A (Outpatient &amp; Diagnostics)</div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <button type="button" class="btn btn-sm" style="background: rgba(255,255,255,0.16); color: #fff;" onclick="selectMapZone('Main Entrance &bull; Gate A (Outpatient &amp; Diagnostics)', 'Free valet parking &amp; wheelchair shuttle every 5 mins.')">Gate A: Outpatient</button>
+                    <button type="button" class="btn btn-sm" style="background: rgba(239,68,68,0.28); color: #fff;" onclick="selectMapZone('Emergency Trauma Bay &bull; North Wing (24/7)', 'Direct ambulance ramp &amp; immediate triage resuscitation bay.')">North: Emergency</button>
+                    <button type="button" class="btn btn-sm" style="background: rgba(45,212,191,0.25); color: #fff;" onclick="selectMapZone('Executive Checkup &amp; Imaging Pavilion', 'Private lounge, 3T MRI, 256-slice CT &amp; lab collection.')">East: Checkups</button>
+                  </div>
+                  <p id="map-zone-note" style="font-size: 0.85rem; color: #E2E8F0; margin-top: 10px;">Free valet parking &amp; wheelchair shuttle every 5 mins.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         VIEW 12: EMERGENCY ASSISTANCE (24/7)
+         =================================================================== -->
+    <main id="view-emergency" class="view-section">
+      <section class="section">
+        <div class="container">
+          <div class="card" style="padding: 32px; border: 2px solid #EF4444; background: linear-gradient(135deg, rgba(239,68,68,0.08), var(--bg-card));">
+            <span class="badge badge-danger" style="margin-bottom: 12px;"><i class="fa-solid fa-truck-medical"></i> 24/7 Rapid Response</span>
+            <h1 class="section-title" style="color: #DC2626;">Emergency Medical Assistance</h1>
+            <p class="section-subtitle" style="margin-bottom: 24px;">If this is a life-threatening emergency, call local emergency services immediately or contact our 24/7 Trauma &amp; Ambulance Dispatch.</p>
+
+            <div class="grid-3" style="margin-bottom: 24px;">
+              <div class="card" style="padding: 20px;">
+                <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">AMBULANCE &amp; TRAUMA HOTLINE</div>
+                <div style="font-size: 1.5rem; font-weight: 800; color: #DC2626; margin: 6px 0;">+998 71 200 09 11</div>
+                <button type="button" class="btn btn-emergency btn-sm" onclick="showToast('Emergency dispatch protocol simulated. Please dial local emergency number for real emergencies.')">
+                  <i class="fa-solid fa-phone-volume"></i> Log Dispatch Alert
+                </button>
+              </div>
+              <div class="card" style="padding: 20px;">
+                <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">CARDIAC &amp; STROKE FAST-TRACK</div>
+                <div style="font-size: 1.05rem; font-weight: 700; margin: 6px 0;">Cath Lab &amp; Neuro-ICU Ready</div>
+                <p style="font-size: 0.85rem; color: var(--text-secondary);">Door-to-intervention readiness 24 hours a day.</p>
+              </div>
+              <div class="card" style="padding: 20px;">
+                <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">PEDIATRIC ACUTE CARE</div>
+                <div style="font-size: 1.05rem; font-weight: 700; margin: 6px 0;">Dedicated Pediatric Triage</div>
+                <p style="font-size: 0.85rem; color: var(--text-secondary);">Child-friendly acute stabilization and monitoring.</p>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline" onclick="navigateTo('home')"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         VIEW 13: PATIENT DASHBOARD / PORTAL
+         =================================================================== -->
+    <main id="view-portal" class="view-section">
+      <section class="section">
+        <div class="container">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px;">
+            <div>
+              <span class="eyebrow turquoise"><i class="fa-solid fa-id-card-clip"></i> Personal Health Hub</span>
+              <h1 class="section-title" style="margin-bottom: 4px;" id="portal-welcome-title">Patient Portal</h1>
+              <p class="section-subtitle" id="portal-user-meta">Signed in as Patient</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="navigateTo('appointment')"><i class="fa-solid fa-plus"></i> Book Appointment</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="logoutPatient()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom: 28px;">
+            <!-- Profile & Analytics Chart -->
+            <div class="card" style="padding: 22px;">
+              <h3 style="font-weight: 800; margin-bottom: 12px;"><i class="fa-solid fa-chart-column" style="color: var(--med-blue);"></i> Visit &amp; Care Overview</h3>
+              <canvas id="portal-chart-canvas" width="340" height="190" style="width: 100%; height: 190px; border-radius: 12px; background: var(--bg-secondary);"></canvas>
+              <div style="margin-top: 14px; font-size: 0.86rem; color: var(--text-secondary);" id="portal-profile-summary"></div>
+            </div>
+
+            <!-- Upcoming & History Appointments -->
+            <div class="card" style="padding: 22px; grid-column: span 2;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+                <h3 style="font-weight: 800;"><i class="fa-solid fa-calendar-days" style="color: var(--turquoise);"></i> My Appointments (Upcoming &amp; History)</h3>
+                <span class="badge badge-blue" id="portal-appt-count">0 Total</span>
+              </div>
+              <div id="portal-appointments-list" style="display: grid; gap: 12px;"></div>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom: 28px;">
+            <!-- Saved Doctors -->
+            <div class="card" style="padding: 22px;">
+              <h3 style="font-weight: 800; margin-bottom: 12px;"><i class="fa-solid fa-heart" style="color: #EF4444;"></i> Saved Doctors</h3>
+              <div id="portal-saved-doctors" style="display: grid; gap: 10px;"></div>
+            </div>
+
+            <!-- Medical Documents -->
+            <div class="card" style="padding: 22px;">
+              <h3 style="font-weight: 800; margin-bottom: 12px;"><i class="fa-solid fa-file-medical" style="color: var(--med-blue);"></i> Medical Documents</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">Sample clinical summaries generated for demo preview.</p>
+              <div style="display: grid; gap: 8px;">
+                <button type="button" class="btn btn-outline btn-sm" style="justify-content: flex-start;" onclick="downloadSampleDocument('Comprehensive Blood Panel Summary', 'Sample demo lab report: CBC, Lipid Profile, HbA1c within normal reference ranges.')">
+                  <i class="fa-solid fa-download"></i> Blood Panel Summary (.txt)
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" style="justify-content: flex-start;" onclick="downloadSampleDocument('Preventive Checkup Notes', 'Sample demo visit note: Annual wellness checkup completed. Follow-up in 12 months.')">
+                  <i class="fa-solid fa-download"></i> Checkup Visit Note (.txt)
+                </button>
+              </div>
+            </div>
+
+            <!-- Account Settings -->
+            <div class="card" style="padding: 22px;">
+              <h3 style="font-weight: 800; margin-bottom: 12px;"><i class="fa-solid fa-gear" style="color: var(--turquoise);"></i> Account Preferences</h3>
+              <form onsubmit="saveAccountSettings(event)">
+                <div class="form-group">
+                  <label class="form-label" for="pref-name">Display Name</label>
+                  <input type="text" id="pref-name" class="form-control no-icon" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pref-phone">Phone Number</label>
+                  <input type="tel" id="pref-phone" class="form-control no-icon" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Save Preferences</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+              <span class="brand-mark"><i class="fa-solid fa-staff-snake"></i></span>
+              <span class="brand-font" style="color: #FFFFFF; font-weight: 800; font-size: 1rem;">MEDICARE PREMIUM HOSPITAL</span>
+            </div>
+            <p style="font-size: 0.88rem; color: #94A3B8; margin-bottom: 14px;">
+              International healthcare institution delivering precision diagnostics, multidisciplinary specialist care, and 24/7 emergency response.
+            </p>
+            <p style="font-size: 0.78rem; color: #64748B;">
+              Demo Architecture Note: Frontend prototype with in-memory session state. Connect secure backend APIs, encrypted databases, and SMS/email gateways for production.
+            </p>
+          </div>
+          <div>
+            <h4 style="color: #FFFFFF; font-weight: 700; margin-bottom: 12px;">Hospital</h4>
+            <button type="button" class="footer-link" onclick="navigateTo('about')">About Hospital</button>
+            <button type="button" class="footer-link" onclick="navigateTo('doctors')">Doctors Directory</button>
+            <button type="button" class="footer-link" onclick="navigateTo('departments')">Departments</button>
+            <button type="button" class="footer-link" onclick="navigateTo('gallery')">Gallery &amp; Videos</button>
+            <button type="button" class="footer-link" onclick="navigateTo('blog')">Blog &amp; News</button>
+          </div>
+          <div>
+            <h4 style="color: #FFFFFF; font-weight: 700; margin-bottom: 12px;">Patient Care</h4>
+            <button type="button" class="footer-link" onclick="navigateTo('appointment')">Online Appointment</button>
+            <button type="button" class="footer-link" onclick="navigateTo('checkup')">Medical Checkup</button>
+            <button type="button" class="footer-link" onclick="navigateTo('services')">Services &amp; Pricing</button>
+            <button type="button" class="footer-link" onclick="navigateTo('queue')">Live Queue</button>
+            <button type="button" class="footer-link" onclick="navigateTo('portal')">Patient Portal</button>
+          </div>
+          <div>
+            <h4 style="color: #FFFFFF; font-weight: 700; margin-bottom: 12px;">Contact &amp; Emergency</h4>
+            <p style="font-size: 0.88rem; margin-bottom: 6px;">148 Wellness Boulevard</p>
+            <p style="font-size: 0.88rem; margin-bottom: 6px;">Reception: +998 71 200 45 90</p>
+            <p style="font-size: 0.88rem; color: #F87171; font-weight: 700; margin-bottom: 12px;">Emergency: +998 71 200 09 11</p>
+            <button type="button" class="btn btn-emergency btn-sm" onclick="navigateTo('emergency')">Emergency Page</button>
+          </div>
+        </div>
+        <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.82rem; color: #64748B;">
+          <span>&copy; 2026 MEDICARE PREMIUM HOSPITAL. All rights reserved.</span>
+          <span>Designed with precision for modern healthcare.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top & Floating Chat -->
+    <button type="button" id="back-to-top" aria-label="Scroll back to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <button type="button" class="chat-fab" aria-label="Open Medical Concierge Chat" onclick="toggleChatWindow()">
+      <i class="fa-solid fa-comment-medical"></i>
+    </button>
+
+    <div class="chat-window" id="chat-window" aria-label="Hospital Concierge Chat">
+      <div class="chat-header">
+        <div>
+          <div style="font-weight: 700; font-size: 0.92rem;"><i class="fa-solid fa-headset"></i> Medicare Concierge</div>
+          <div style="font-size: 0.72rem; color: #A7F3D0;">Online &bull; Ask about hours, checkups, or booking</div>
+        </div>
+        <button type="button" style="color: #fff;" aria-label="Close chat" onclick="toggleChatWindow(false)"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-bubble bot">Hello! Welcome to Medicare Premium Hospital. How can I assist you today?</div>
+      </div>
+      <div style="padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 6px; background: var(--bg-primary); border-top: 1px solid var(--border-color);">
+        <button type="button" class="badge badge-blue" onclick="sendQuickChat('How do I book an appointment?')">Book visit</button>
+        <button type="button" class="badge badge-turquoise" onclick="sendQuickChat('What are the checkup packages?')">Checkups</button>
+        <button type="button" class="badge badge-warning" onclick="sendQuickChat('Where is the emergency department?')">Emergency</button>
+      </div>
+      <form style="display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border-color); background: var(--bg-primary);" onsubmit="handleChatSubmit(event)">
+        <input type="text" id="chat-input" class="form-control no-icon" style="padding: 8px 12px; font-size: 0.86rem;" placeholder="Type your question..." />
+        <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       UNIVERSAL MODAL (Doctor Profile, Notifications, Lightbox, Article, Reset)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="universal-modal" onclick="handleBackdropClick(event)">
+    <div class="modal-box" id="universal-modal-box">
+      <button type="button" class="modal-close" aria-label="Close modal" onclick="closeUniversalModal()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="universal-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SECTION 3: SCRIPT.JS — STATE, DATA, RENDERERS, VALIDATION & EVENTS
+       Backend / Notification Boundary:
+       - Real authentication, medical records, multi-user slot locking, and
+         SMS/email push delivery require authenticated backend services.
+       - This client application uses clean in-memory/session state and
+         explicitly marks simulated queue & demo notifications.
+       ===================================================================== -->
+  <script>
+    const hospitalState = {
+      theme: 'light',
+      lang: 'en',
+      currentView: 'home',
+      isAuthenticated: false,
+      user: {
+        name: 'Aziza Karimova',
+        email: 'aziza.karimova@example.com',
+        phone: '+998 90 345 67 89',
+        role: 'Patient'
+      },
+      savedDoctorIds: [1, 3],
+      appointments: [
+        {
+          id: 'MPH-2026-4812',
+          department: 'Cardiology',
+          doctorId: 1,
+          doctorName: 'Dr. Elena Vance, MD',
+          date: '2026-12-03',
+          time: '10:00',
+          patientName: 'Aziza Karimova',
+          phone: '+998 90 345 67 89',
+          reason: 'Routine cardiovascular checkup & ECG review',
+          status: 'Upcoming'
+        },
+        {
+          id: 'MPH-2026-3109',
+          department: 'Diagnostics',
+          doctorId: 8,
+          doctorName: 'Dr. David Kim, MD',
+          date: '2026-10-14',
+          time: '14:00',
+          patientName: 'Aziza Karimova',
+          phone: '+998 90 345 67 89',
+          reason: 'Preventive abdominal ultrasound screening',
+          status: 'Completed'
+        }
+      ],
+      notifications: [
+        { id: 1, type: 'Confirmation', title: 'Appointment MPH-2026-4812 Confirmed', detail: 'Cardiology with Dr. Elena Vance on 2026-12-03 at 10:00.', read: false, time: '10m ago' },
+        { id: 2, type: 'Queue Status', title: 'Simulated Queue Update (Suite B-204)', detail: 'Current number A-104. Your estimated wait is ~30 minutes.', read: false, time: '25m ago' },
+        { id: 3, type: 'Reminder', title: 'Upcoming Checkup Reminder', detail: 'Remember to bring prior lab results for your scheduled consultation.', read: false, time: '1h ago' }
+      ],
+      queue: {
+        room: 'Cardiology Suite B-204 • Dr. Elena Vance, MD',
+        prefix: 'A-',
+        currentNum: 104,
+        userNum: 108,
+        avgMinutesPerPatient: 10,
+        doctorStatus: 'In Consultation',
+        apptStatus: 'Confirmed • Waiting'
+      }
+    };
+
+    const DEPARTMENTS = [
+      { id: 'Cardiology', name: 'Cardiology', icon: 'fa-heart-pulse', desc: 'Non-invasive cardiology, echocardiography, Holter monitoring, and preventive heart care.', equipment: '4D Echocardiography, 12-Lead ECG, Stress Treadmill', services: ['Cardiac Consultation', 'Echocardiogram', '24h Holter Monitor'], img: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80' },
+      { id: 'Neurology', name: 'Neurology', icon: 'fa-brain', desc: 'Diagnosis and management of headache disorders, stroke prevention, neuropathies, and memory care.', equipment: 'EEG Telemetry, EMG/NCS, 3T Neuro-MRI Integration', services: ['Neurological Exam', 'EEG Recording', 'Migraine & Stroke Care'], img: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=800&q=80' },
+      { id: 'Pediatrics', name: 'Pediatrics', icon: 'fa-baby', desc: 'Compassionate infant, child, and adolescent health checkups, immunizations, and growth tracking.', equipment: 'Pediatric Ultrasound, Neonatal Monitors, Child-Safe Vitals', services: ['Well-Child Checkup', 'Vaccination Plan', 'Acute Pediatric Care'], img: 'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=800&q=80' },
+      { id: 'Dentistry', name: 'Dentistry', icon: 'fa-tooth', desc: 'Restorative dentistry, digital 3D CBCT diagnostics, periodontal care, and aesthetic smile design.', equipment: '3D Dental CBCT, Intraoral Scanner, Digital X-Ray', services: ['Dental Exam & Scaling', '3D Root & Implant Planning', 'Enamel Restoration'], img: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80' },
+      { id: 'Ophthalmology', name: 'Ophthalmology', icon: 'fa-eye', desc: 'Comprehensive eye exams, OCT retinal imaging, glaucoma screening, and cataract evaluation.', equipment: 'Optical Coherence Tomography (OCT), Slit Lamp, Tonometry', services: ['Vision & Retinal OCT', 'Glaucoma Screening', 'Cataract Consultation'], img: 'https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?auto=format&fit=crop&w=800&q=80' },
+      { id: 'Dermatology', name: 'Dermatology', icon: 'fa-hand-sparkles', desc: 'Medical and clinical dermatology, dermoscopy mole mapping, eczema, and acne therapy.', equipment: 'Digital Dermoscopy, Cryotherapy, Phototherapy Unit', services: ['Skin & Mole Mapping', 'Eczema & Psoriasis Care', 'Dermatologic Consult'], img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80' },
+      { id: 'Surgery', name: 'Surgery', icon: 'fa-scalpel', desc: 'Minimally invasive laparoscopic general and visceral surgery with enhanced recovery protocols.', equipment: '4K Laparoscopic Tower, Hybrid OR Table, Anesthesia Workstation', services: ['Surgical Consultation', 'Laparoscopic Procedures', 'Post-Op Recovery'], img: 'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80' },
+      { id: 'Gynecology', name: 'Gynecology', icon: 'fa-person-dress', desc: 'Preventive women’s health, prenatal care, high-definition pelvic ultrasound, and hormonal balance.', equipment: 'HD 4D Obstetric Ultrasound, Colposcopy Suite', services: ['Annual Women’s Exam', 'Prenatal & Maternal Care', 'Pelvic Ultrasound'], img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80' },
+      { id: 'Orthopedics', name: 'Orthopedics', icon: 'fa-bone', desc: 'Joint, spine, and sports injury evaluation, fracture care, and non-surgical joint preservation.', equipment: 'Digital Bone Densitometry (DEXA), Arthroscopy Support', services: ['Joint & Spine Consult', 'Sports Injury Care', 'DEXA Bone Screening'], img: 'https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&w=800&q=80' },
+      { id: 'Urology', name: 'Urology', icon: 'fa-kit-medical', desc: 'Kidney, bladder, and prostate diagnostics with uroflowmetry and minimally invasive care.', equipment: 'Uroflowmetry System, Renal & Prostate Ultrasound', services: ['Urological Evaluation', 'Kidney & Stone Check', 'Prostate Screening'], img: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80' },
+      { id: 'Endocrinology', name: 'Endocrinology', icon: 'fa-vial-virus', desc: 'Thyroid disorders, diabetes management, metabolic health, and adrenal/pituitary evaluation.', equipment: 'Thyroid Doppler Ultrasound, HbA1c & Hormone Assays', services: ['Thyroid & Metabolic Care', 'Diabetes Management', 'Endocrine Consult'], img: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80' },
+      { id: 'Diagnostics', name: 'Diagnostics', icon: 'fa-magnet', desc: 'High-field MRI, 256-slice CT, digital X-ray, and ultrasound imaging interpreted by subspecialists.', equipment: '3.0T MRI, 256-Slice CT, Digital Radiography, Doppler US', services: ['3T MRI Scan', 'Low-Dose CT Scan', 'Ultrasound & X-Ray'], img: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80' },
+      { id: 'Laboratory', name: 'Laboratory', icon: 'fa-flask-vial', desc: 'Automated hematology, biochemistry, immunology, and microbiology with rapid result delivery.', equipment: 'Automated Immunoassay Analyzers, Hematology Counters', services: ['Complete Blood Panel', 'Hormone & Vitamin Panels', 'Microbiology & PCR'], img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80' },
+      { id: 'Physiotherapy', name: 'Physiotherapy', icon: 'fa-person-walking', desc: 'Targeted physical rehabilitation, posture restoration, electrotherapy, and post-operative mobility.', equipment: 'Electrotherapy, Kinetic Rehab Gym, Ultrasound Therapy', services: ['1-on-1 Physio Session', 'Spine & Joint Rehab', 'Post-Surgery Mobility'], img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    const DOCTORS = [
+      {
+        id: 1,
+        name: 'Dr. Elena Vance, MD',
+        specialty: 'Cardiology',
+        experience: 16,
+        education: 'MD, Johns Hopkins Fellowship; Board-Certified Cardiologist',
+        bio: 'Specializes in preventive cardiology, hypertension management, echocardiography, and early atherosclerotic risk assessment.',
+        languages: ['English', 'Russian'],
+        fee: 85,
+        days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+        slots: ['09:00', '10:00', '11:30', '14:00', '16:00'],
+        rating: 4.9,
+        photo: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80',
+        reviews: [
+          { author: 'Elena R.', text: 'Clear, unhurried explanation of my ECG and blood pressure plan.' },
+          { author: 'Timur K.', text: 'Thorough diagnostic review and genuine care.' }
+        ]
+      },
+      {
+        id: 2,
+        name: 'Dr. Tariq Al-Mansoor, MD, PhD',
+        specialty: 'Neurology',
+        experience: 14,
+        education: 'MD, PhD Clinical Neurosciences; European Board Neurology',
+        bio: 'Focuses on migraine therapy, cerebrovascular prevention, peripheral neuropathy, and cognitive health evaluations.',
+        languages: ['English', 'Russian', 'Uzbek'],
+        fee: 90,
+        days: ['Mon', 'Wed', 'Fri', 'Sat'],
+        slots: ['09:30', '11:00', '15:00', '16:30'],
+        rating: 4.8,
+        photo: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=80',
+        reviews: [
+          { author: 'Marcus L.', text: 'Helped resolve chronic headaches within weeks.' }
+        ]
+      },
+      {
+        id: 3,
+        name: 'Dr. Madina Rustamova, MD',
+        specialty: 'Pediatrics',
+        experience: 11,
+        education: 'MD Pediatrics; Pediatric Nutrition & Immunization Specialist',
+        bio: 'Dedicated to gentle developmental checkups, childhood infections, allergy guidance, and family wellness.',
+        languages: ['Uzbek', 'Russian', 'English'],
+        fee: 65,
+        days: ['Mon', 'Tue', 'Thu', 'Fri', 'Sat'],
+        slots: ['09:00', '10:30', '13:00', '15:30'],
+        rating: 5.0,
+        photo: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=700&q=80',
+        reviews: [
+          { author: 'Nilufar S.', text: 'Wonderful with children and explains everything patiently.' }
+        ]
+      },
+      {
+        id: 4,
+        name: 'Dr. Lukas Weber, DDS',
+        specialty: 'Dentistry',
+        experience: 12,
+        education: 'DDS, University of Zurich; Restorative & Implant Dentistry',
+        bio: 'Combines 3D digital diagnostics with conservative restorative dentistry and long-term gum health.',
+        languages: ['English', 'Russian'],
+        fee: 70,
+        days: ['Tue', 'Wed', 'Thu', 'Sat'],
+        slots: ['10:00', '12:00', '14:30', '17:00'],
+        rating: 4.9,
+        photo: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=80',
+        reviews: [
+          { author: 'Dina M.', text: 'Painless procedure and spotless modern dental suite.' }
+        ]
+      },
+      {
+        id: 5,
+        name: 'Dr. Sofia Chen, MD',
+        specialty: 'Ophthalmology',
+        experience: 9,
+        education: 'MD Ophthalmology; Medical Retina & OCT Specialist',
+        bio: 'Provides comprehensive vision exams, retinal OCT diagnostics, dry-eye therapy, and glaucoma monitoring.',
+        languages: ['English', 'Russian'],
+        fee: 75,
+        days: ['Mon', 'Tue', 'Thu', 'Fri'],
+        slots: ['09:30', '11:30', '14:00', '16:00'],
+        rating: 4.8,
+        photo: 'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=700&q=80',
+        reviews: [
+          { author: 'Sanjar B.', text: 'Detailed retinal scan walkthrough with clear visuals.' }
+        ]
+      },
+      {
+        id: 6,
+        name: 'Dr. Kamila Tursunova, MD',
+        specialty: 'Endocrinology',
+        experience: 10,
+        education: 'MD Endocrinology & Diabetology; Metabolic Medicine',
+        bio: 'Specializes in thyroid nodules/hormones, continuous glucose monitoring, insulin resistance, and weight-metabolic care.',
+        languages: ['Uzbek', 'Russian', 'English'],
+        fee: 75,
+        days: ['Mon', 'Wed', 'Thu', 'Sat'],
+        slots: ['09:00', '11:00', '13:30', '15:00'],
+        rating: 4.9,
+        photo: 'https://images.unsplash.com/photo-1527613426441-4da17471b66d?auto=format&fit=crop&w=700&q=80',
+        reviews: [
+          { author: 'Aziza K.', text: 'Structured thyroid & nutrition plan that actually works.' }
+        ]
+      },
+      {
+        id: 7,
+        name: 'Dr. Henrik Lindholm, MD',
+        specialty: 'Orthopedics',
+        experience: 17,
+        education: 'MD Orthopedic & Sports Medicine; Joint Preservation',
+        bio: 'Treats knee, shoulder, and spine conditions with targeted rehabilitation and minimally invasive orthopedics.',
+        languages: ['English', 'Russian'],
+        fee: 95,
+        days: ['Tue', 'Wed', 'Fri'],
+        slots: ['10:00', '11:30', '14:30', '16:30'],
+        rating: 4.9,
+        photo: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=700&q=80',
+        reviews: [
+          { author: 'Farrukh A.', text: 'Accurate shoulder diagnosis and clear rehab roadmap.' }
+        ]
+      },
+      {
+        id: 8,
+        name: 'Dr. David Kim, MD',
+        specialty: 'Diagnostics',
+        experience: 13,
+        education: 'MD Radiology; Cross-Sectional & Ultrasound Imaging',
+        bio: 'Leads high-precision ultrasound, CT, and MRI protocol coordination with rapid clinical reporting.',
+        languages: ['English', 'Russian'],
+        fee: 80,
+        days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        slots: ['08:30', '10:30', '14:00', '16:00'],
+        rating: 4.9,
+        photo: 'https://images.unsplash.com/photo-1612531386530-97286d97c2d2?auto=format&fit=crop&w=700&q=80',
+        reviews: [
+          { author: 'Otabek N.', text: 'Punctual imaging slot and clear radiology notes.' }
+        ]
+      }
+    ];
+
+    const SERVICES = [
+      { name: 'General Consultation', price: '$55', icon: 'fa-user-doctor', desc: 'Comprehensive physician assessment, vital signs, and personalized treatment or diagnostic plan.' },
+      { name: 'Blood Tests', price: '$38', icon: 'fa-vial', desc: 'Complete blood count, metabolic panel, lipid profile, and inflammatory markers with fast digital results.' },
+      { name: 'MRI (3.0 Tesla)', price: '$185', icon: 'fa-magnet', desc: 'High-definition magnetic resonance imaging for brain, spine, joints, and soft tissues.' },
+      { name: 'CT Scan (256-Slice)', price: '$140', icon: 'fa-x-ray', desc: 'Rapid low-dose computed tomography for chest, abdomen, sinuses, and vascular evaluation.' },
+      { name: 'Ultrasound', price: '$45', icon: 'fa-wave-square', desc: 'Real-time Doppler and high-resolution abdominal, thyroid, renal, or obstetric sonography.' },
+      { name: 'ECG (Electrocardiogram)', price: '$30', icon: 'fa-heart-pulse', desc: 'Resting 12-lead cardiac rhythm and electrical conduction screening interpreted by cardiology.' },
+      { name: 'X-Ray', price: '$28', icon: 'fa-bone', desc: 'Low-radiation digital chest and musculoskeletal radiographs with immediate review.' },
+      { name: 'Preventive Health Checkups', price: 'From $240', icon: 'fa-heart-circle-check', desc: 'Bundled executive, cardiac, women’s, and pediatric wellness screenings.' },
+      { name: 'Laboratory Diagnostics', price: 'From $42', icon: 'fa-flask-vial', desc: 'Hormone panels, HbA1c, vitamin profiles, microbiology, and PCR testing.' },
+      { name: 'Emergency Services', price: '24/7 Triage', icon: 'fa-truck-medical', desc: 'Round-the-clock acute triage, resuscitation bay, and ambulance dispatch support.' }
+    ];
+
+    const CHECKUP_PACKAGES = [
+      {
+        title: 'Executive Full-Body Checkup',
+        price: '$390',
+        badge: 'Most Popular',
+        items: ['Physician Full Exam', 'CBC, Lipid, Liver, Kidney & HbA1c', 'Chest X-Ray & Abdominal Ultrasound', '12-Lead ECG & Specialist Summary']
+      },
+      {
+        title: 'Cardiac & Longevity Screening',
+        price: '$440',
+        badge: 'Cardiology Focus',
+        items: ['Cardiologist Consultation', 'Echocardiogram & 12-Lead ECG', 'ApoB,hs-CRP, Lipid & Thyroid Panel', 'Personalized Prevention Blueprint']
+      },
+      {
+        title: 'Women’s Wellness Package',
+        price: '$310',
+        badge: 'Gynecology & Endocrine',
+        items: ['Gynecology & Endocrine Consultations', 'Pelvic & Breast/Thyroid Ultrasound', 'Hormone, Iron, Vitamin D & Blood Panel', 'Follow-Up Result Review']
+      },
+      {
+        title: 'Pediatric Growth & Immunity',
+        price: '$240',
+        badge: 'Ages 1–16',
+        items: ['Pediatrician Developmental Exam', 'Growth, Vision & Nutrition Check', 'Complete Blood Count & Vitamin D', 'Immunization Record Review']
+      }
+    ];
+
+    const GALLERY_ITEMS = [
+      { title: 'Main Atrium & Healing Lounge', category: 'Interior', type: 'image', src: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80' },
+      { title: 'Multidisciplinary Medical Team', category: 'Doctors', type: 'image', src: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1000&q=80' },
+      { title: 'Modern Diagnostic & Lab Suite', category: 'Equipment', type: 'image', src: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80' },
+      { title: 'Hybrid Surgical Theatre', category: 'Operating Room', type: 'image', src: 'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1000&q=80' },
+      { title: 'Concierge Reception Desk', category: 'Reception', type: 'image', src: 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1000&q=80' },
+      { title: 'Private Recovery Suite', category: 'Patient Rooms', type: 'image', src: 'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1000&q=80' },
+      { title: 'Hospital Introduction Video', category: 'Videos', type: 'video', poster: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80', src: 'https://assets.mixkit.co/videos/preview/mixkit-modern-hospital-corridor-with-medical-staff-44329-large.mp4' },
+      { title: 'Diagnostics & Care Walkthrough', category: 'Videos', type: 'video', poster: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1000&q=80', src: 'https://assets.mixkit.co/videos/preview/mixkit-doctor-checking-patient-vitals-in-hospital-44335-large.mp4' }
+    ];
+
+    const BLOG_POSTS = [
+      { id: 1, category: 'Health Articles', date: 'Nov 18, 2026', author: 'Dr. Elena Vance, MD', title: 'Early Blood Pressure Habits That Protect Long-Term Heart Health', img: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80', body: 'Consistent home blood pressure tracking, sodium awareness, aerobic movement, and restful sleep significantly lower cardiovascular strain before symptoms appear. Pair annual lab panels with an ECG and physician review for proactive clarity.' },
+      { id: 2, category: 'Medical Recommendations', date: 'Nov 10, 2026', author: 'Dr. David Kim, MD', title: 'How to Prepare for Your 3T MRI or Ultrasound Appointment', img: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=900&q=80', body: 'Wear comfortable metal-free clothing, bring prior imaging discs or reports if available, and follow fasting instructions when scheduled for abdominal or metabolic scans.' },
+      { id: 3, category: 'Hospital News', date: 'Nov 02, 2026', author: 'Medicare Clinical Board', title: 'Medicare Premium Hospital Expands Same-Day Preventive Checkup Wing', img: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80', body: 'Our expanded East Pavilion streamlines laboratory draws, ultrasound, ECG, and specialist consultation into a single coordinated morning itinerary.' },
+      { id: 4, category: 'Doctor Interviews', date: 'Oct 24, 2026', author: 'Dr. Tariq Al-Mansoor, MD, PhD', title: 'Q&A: Distinguishing Everyday Tension Headaches from Migraines', img: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=900&q=80', body: 'Keeping a symptom trigger journal—noting sleep quality, hydration, screen breaks, and light sensitivity—helps neurologists tailor targeted preventive care.' },
+      { id: 5, category: 'Healthy Lifestyle', date: 'Oct 15, 2026', author: 'Dr. Kamila Tursunova, MD', title: 'Steady Glucose & Energy Through Balanced Morning Nutrition', img: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=80', body: 'Combining protein, fiber, and healthy fats at breakfast helps avoid sharp mid-morning energy dips and supports healthy metabolic regulation.' }
+    ];
+
+    const FAQS = [
+      { q: 'Can I book a specific doctor directly online?', a: 'Yes. Go to Online Appointment (or click Book This Doctor on any physician profile), choose the department, doctor, date, and an open time slot to receive a confirmation code.' },
+      { q: 'Are queue numbers on the Live Queue page real-time?', a: 'In this frontend demo, queue numbers are simulated in browser memory so you can test updates. In a production deployment, they connect to live hospital queue services.' },
+      { q: 'Can I reschedule or cancel an appointment?', a: 'Yes. Open Patient Portal or your booking confirmation to reschedule to another open slot or cancel, which immediately releases that slot.' },
+      { q: 'Do you accept international patients and medical records?', a: 'Yes. Our concierge desk assists with appointment planning, medical summaries, and multi-language coordination in English, Russian, and Uzbek.' }
+    ];
+
+    const I18N = {
+      en: {
+        nav_home: 'Home', nav_about: 'About Hospital', nav_doctors: 'Doctors', nav_departments: 'Departments',
+        nav_services: 'Services', nav_appointment: 'Online Appointment', nav_checkup: 'Medical Checkup',
+        nav_gallery: 'Gallery', nav_blog: 'Blog', nav_contact: 'Contact', nav_portal: 'Patient Portal',
+        hero_title: 'Advanced Medicine. <span class="gradient-text">Human Compassion.</span>',
+        hero_desc: 'Medicare Premium Hospital unites AI-assisted diagnostics, minimally invasive surgical suites, and renowned multidisciplinary specialists under one serene roof.',
+        cta_book: 'Book Appointment', cta_doctors: 'Explore Doctors', cta_emergency: 'Emergency Contact'
+      },
+      ru: {
+        nav_home: 'Главная', nav_about: 'О клинике', nav_doctors: 'Врачи', nav_departments: 'Отделения',
+        nav_services: 'Услуги', nav_appointment: 'Запись онлайн', nav_checkup: 'Чек-ап',
+        nav_gallery: 'Галерея', nav_blog: 'Блог', nav_contact: 'Контакты', nav_portal: 'Кабинет',
+        hero_title: 'Передовая медицина. <span class="gradient-text">Забота о каждом.</span>',
+        hero_desc: 'Medicare Premium Hospital объединяет современную диагностику, высокоточные операционные и ведущих специалистов в комфортной атмосфере.',
+        cta_book: 'Записаться на приём', cta_doctors: 'Найти врача', cta_emergency: 'Экстренная помощь'
+      },
+      uz: {
+        nav_home: 'Bosh sahifa', nav_about: 'Shifoxona haqida', nav_doctors: 'Shifokorlar', nav_departments: 'Bo‘limlar',
+        nav_services: 'Xizmatlar', nav_appointment: 'Onlayn qabul', nav_checkup: 'Check-up',
+        nav_gallery: 'Galereya', nav_blog: 'Blog', nav_contact: 'Aloqa', nav_portal: 'Kabinet',
+        hero_title: 'Zamonaviy tibbiyot. <span class="gradient-text">Samimiy g‘amxo‘rlik.</span>',
+        hero_desc: 'Medicare Premium Hospital aniq diagnostika, zamonaviy jarrohlik va malakali shifokorlarni yagona qulay maskanda birlashtiradi.',
+        cta_book: 'Qabulga yozilish', cta_doctors: 'Shifokorlarni ko‘rish', cta_emergency: 'Tez yordam'
+      }
+    };
+
+    // =====================================================================
+    // INITIALIZATION & PRELOADER
+    // =====================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initFilters();
+      renderHomeSections();
+      renderDoctorsDirectory();
+      renderDepartments();
+      renderServices();
+      renderCheckupPackages();
+      renderGallery('ALL');
+      renderBlog('ALL');
+      initAppointmentForm();
+      updateQueueDisplay();
+      updateNotificationBadge();
+      renderPortalDashboard();
+      initScrollReveal();
+
+      window.addEventListener('scroll', () => {
+        const btn = document.getElementById('back-to-top');
+        if (btn) btn.classList.toggle('visible', window.scrollY > 420);
+      });
+
+      setTimeout(() => {
+        const pre = document.getElementById('preloader');
+        if (pre) pre.classList.add('hidden');
+      }, 450);
+    });
+
+    // =====================================================================
+    // THEME, LANGUAGE & AUTHENTICATION
+    // =====================================================================
+    function toggleTheme() {
+      hospitalState.theme = hospitalState.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', hospitalState.theme);
+      const icon = document.getElementById('theme-icon');
+      if (icon) icon.className = hospitalState.theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      if (hospitalState.currentView === 'portal') drawPortalChart();
+    }
+
+    function setLanguage(lang) {
+      hospitalState.lang = I18N[lang] ? lang : 'en';
+      document.querySelectorAll('#auth-lang-select, #main-lang-select').forEach(sel => {
+        sel.value = hospitalState.lang;
+      });
+      const dict = I18N[hospitalState.lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+    }
+
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById('login-form');
+      const regForm = document.getElementById('register-form');
+      const tabLogin = document.getElementById('tab-login');
+      const tabReg = document.getElementById('tab-register');
+      if (tab === 'login') {
+        loginForm.style.display = 'block';
+        regForm.style.display = 'none';
+        tabLogin.classList.add('active');
+        tabReg.classList.remove('active');
+      } else {
+        loginForm.style.display = 'none';
+        regForm.style.display = 'block';
+        tabReg.classList.add('active');
+        tabLogin.classList.remove('active');
+      }
+      clearAuthErrors();
+    }
+
+    function clearAuthErrors() {
+      document.querySelectorAll('#auth-gateway .error-msg').forEach(el => (el.textContent = ''));
+      document.querySelectorAll('#auth-gateway .form-control').forEach(el => el.classList.remove('error'));
+    }
+
+    function togglePasswordField(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      const icon = btn.querySelector('i');
+      if (!inp) return;
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        if (icon) icon.className = 'fa-regular fa-eye-slash';
+      } else {
+        inp.type = 'password';
+        if (icon) icon.className = 'fa-regular fa-eye';
+      }
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      clearAuthErrors();
+      const emailEl = document.getElementById('login-email');
+      const passEl = document.getElementById('login-password');
+      const email = emailEl.value.trim();
+      const pass = passEl.value;
+      let valid = true;
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('err-login-email').textContent = 'Please enter a valid email address.';
+        emailEl.classList.add('error');
+        valid = false;
+      }
+      if (!pass || pass.length < 6) {
+        document.getElementById('err-login-password').textContent = 'Password must be at least 6 characters.';
+        passEl.classList.add('error');
+        valid = false;
+      }
+      if (!valid) return;
+
+      const derivedName = email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+      enterApplication({ name: derivedName, email, phone: hospitalState.user.phone, role: 'Verified Demo Patient' });
+      showToast(`Signed in as ${derivedName}.`);
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      clearAuthErrors();
+      const nameEl = document.getElementById('reg-fullname');
+      const phoneEl = document.getElementById('reg-phone');
+      const emailEl = document.getElementById('reg-email');
+      const passEl = document.getElementById('reg-password');
+      const confEl = document.getElementById('reg-confirm');
+
+      const name = nameEl.value.trim();
+      const phone = phoneEl.value.trim();
+      const email = emailEl.value.trim();
+      const pass = passEl.value;
+      const conf = confEl.value;
+      let valid = true;
+
+      if (name.length < 2) {
+        document.getElementById('err-reg-fullname').textContent = 'Please enter your full name.';
+        nameEl.classList.add('error');
+        valid = false;
+      }
+      if (phone.replace(/\D/g, '').length < 7) {
+        document.getElementById('err-reg-phone').textContent = 'Please enter a valid phone number.';
+        phoneEl.classList.add('error');
+        valid = false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('err-reg-email').textContent = 'Please enter a valid email address.';
+        emailEl.classList.add('error');
+        valid = false;
+      }
+      if (pass.length < 8 || !/\d/.test(pass)) {
+        document.getElementById('err-reg-password').textContent = 'Use 8+ characters including at least one number.';
+        passEl.classList.add('error');
+        valid = false;
+      }
+      if (pass !== conf) {
+        document.getElementById('err-reg-confirm').textContent = 'Passwords do not match.';
+        confEl.classList.add('error');
+        valid = false;
+      }
+      if (!valid) return;
+
+      enterApplication({ name, email, phone, role: 'Registered Demo Patient' });
+      addNotification('Account Created', `Welcome to Medicare Premium Hospital, ${name}.`);
+      showToast(`Account created for ${name}!`);
+    }
+
+    function continueAsGuest() {
+      enterApplication({
+        name: 'Guest Demo Patient',
+        email: 'guest@medicare-demo.org',
+        phone: '+998 71 200 45 90',
+        role: 'Guest Demo Patient'
+      });
+      showToast('Entered as Guest Demo Patient.');
+    }
+
+    function enterApplication(userProfile) {
+      hospitalState.user = userProfile;
+      hospitalState.isAuthenticated = true;
+      document.getElementById('auth-gateway').classList.add('hidden');
+      document.getElementById('main-app').classList.add('active');
+      const nameInput = document.getElementById('appt-patient-name');
+      const phoneInput = document.getElementById('appt-phone');
+      if (nameInput && !nameInput.value) nameInput.value = userProfile.name;
+      if (phoneInput && !phoneInput.value) phoneInput.value = userProfile.phone;
+      renderPortalDashboard();
+      navigateTo('home');
+    }
+
+    function logoutPatient() {
+      hospitalState.isAuthenticated = false;
+      document.getElementById('main-app').classList.remove('active');
+      document.getElementById('auth-gateway').classList.remove('hidden');
+      showToast('You have signed out of the session.');
+    }
+
+    function openForgotPasswordModal() {
+      openUniversalModal(`
+        <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 10px;">Reset Account Password</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Enter your registered email to simulate sending a password recovery link (connect a backend email/auth service for production).</p>
+        <form onsubmit="handleForgotPassword(event)">
+          <div class="form-group">
+            <label class="form-label" for="reset-email">Email Address</label>
+            <input type="email" id="reset-email" class="form-control no-icon" required placeholder="patient@example.com" />
+          </div>
+          <button type="submit" class="btn btn-primary">Send Recovery Instructions</button>
+        </form>
+      `);
+    }
+
+    function handleForgotPassword(e) {
+      e.preventDefault();
+      const val = document.getElementById('reset-email').value.trim();
+      closeUniversalModal();
+      showToast(`Password reset instructions simulated for ${val}.`);
+    }
+
+    // =====================================================================
+    // NAVIGATION & MOBILE DRAWER
+    // =====================================================================
+    function navigateTo(viewName) {
+      const target = document.getElementById(`view-${viewName}`);
+      if (!target) return;
+      hospitalState.currentView = viewName;
+
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      target.classList.add('active');
+
+      document.querySelectorAll('.nav-link, .mobile-nav-item').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-nav') === viewName);
+      });
+
+      if (viewName === 'portal') renderPortalDashboard();
+      if (viewName === 'queue') updateQueueDisplay();
+      if (viewName === 'appointment') updateBookingSummary();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(initScrollReveal, 80);
+    }
+
+    function toggleMobileDrawer(open) {
+      document.getElementById('mobile-drawer').classList.toggle('open', open);
+      document.getElementById('mobile-backdrop').classList.toggle('open', open);
+    }
+
+    function mobileNav(viewName) {
+      toggleMobileDrawer(false);
+      navigateTo(viewName);
+    }
+
+    // =====================================================================
+    // HOME RENDERERS, HERO VIDEO TOGGLE & COUNTERS
+    // =====================================================================
+    function toggleHeroVideo() {
+      const img = document.getElementById('hero-bg-img');
+      const vid = document.getElementById('hero-bg-video');
+      const label = document.getElementById('hero-media-label');
+      const isVideo = vid.style.display === 'block';
+      if (isVideo) {
+        vid.pause();
+        vid.style.display = 'none';
+        img.style.display = 'block';
+        label.textContent = 'Switch to Motion View';
+      } else {
+        img.style.display = 'none';
+        vid.style.display = 'block';
+        vid.play().catch(() => {});
+        label.textContent = 'Switch to Photo View';
+      }
+    }
+
+    function renderHomeSections() {
+      // Featured Doctors (first 4)
+      const featDocs = document.getElementById('home-featured-doctors');
+      if (featDocs) {
+        featDocs.innerHTML = DOCTORS.slice(0, 4).map(doc => doctorCardHTML(doc)).join('');
+      }
+
+      // Featured Departments (first 6)
+      const featDepts = document.getElementById('home-featured-departments');
+      if (featDepts) {
+        featDepts.innerHTML = DEPARTMENTS.slice(0, 6).map(d => `
+          <div class="card" style="padding: 22px; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                <span class="badge badge-blue"><i class="fa-solid ${d.icon}"></i> ${d.name}</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" style="color: var(--text-muted);"></i>
+              </div>
+              <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">${d.desc}</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openDepartmentFocus('${d.id}')">View Department</button>
+          </div>
+        `).join('');
+      }
+
+      // Popular Services (first 4)
+      const popSvcs = document.getElementById('home-popular-services');
+      if (popSvcs) {
+        popSvcs.innerHTML = SERVICES.slice(0, 4).map(s => `
+          <div class="card" style="padding: 20px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+              <i class="fa-solid ${s.icon} fa-lg" style="color: var(--turquoise);"></i>
+              <span class="badge badge-turquoise">${s.price}</span>
+            </div>
+            <h4 style="font-weight: 700; margin-bottom: 6px;">${s.name}</h4>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">${s.desc}</p>
+          </div>
+        `).join('');
+      }
+
+      // Blog Preview (first 3)
+      const blogPrev = document.getElementById('home-blog-preview');
+      if (blogPrev) {
+        blogPrev.innerHTML = BLOG_POSTS.slice(0, 3).map(post => `
+          <div class="card" style="padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer;" onclick="openArticleModal(${post.id})">
+            <div>
+              <span class="badge badge-blue" style="font-size: 0.7rem; margin-bottom: 4px;">${post.category}</span>
+              <div style="font-weight: 700; font-size: 0.92rem;">${post.title}</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">${post.date} &bull; ${post.author}</div>
+            </div>
+            <i class="fa-solid fa-chevron-right" style="color: var(--med-blue);"></i>
+          </div>
+        `).join('');
+      }
+
+      // FAQ Accordion
+      const faqList = document.getElementById('home-faq-list');
+      if (faqList) {
+        faqList.innerHTML = FAQS.map((item, idx) => `
+          <div class="faq-item ${idx === 0 ? 'open' : ''}">
+            <button type="button" class="faq-trigger" onclick="this.parentElement.classList.toggle('open')">
+              <span>${item.q}</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-body">${item.a}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function animateCounter(el) {
+      if (el.dataset.animated) return;
+      el.dataset.animated = 'true';
+      const target = parseInt(el.getAttribute('data-count'), 10);
+      const duration = 1200;
+      const start = performance.now();
+      function step(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(eased * target);
+        el.textContent = current.toLocaleString() + (target >= 100 ? '+' : '');
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function initScrollReveal() {
+      const elements = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        elements.forEach(el => {
+          el.classList.add('visible');
+          el.querySelectorAll('.stat-num').forEach(animateCounter);
+        });
+        return;
+      }
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            entry.target.querySelectorAll('.stat-num').forEach(animateCounter);
+          }
+        });
+      }, { threshold: 0.12 });
+      elements.forEach(el => observer.observe(el));
+    }
+
+    // =====================================================================
+    // DOCTORS DIRECTORY & PROFILE MODAL
+    // =====================================================================
+    function initFilters() {
+      const specSelect = document.getElementById('doc-specialty-filter');
+      if (specSelect) {
+        DEPARTMENTS.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d.name;
+          opt.textContent = d.name;
+          specSelect.appendChild(opt);
+        });
+      }
+    }
+
+    function doctorCardHTML(doc) {
+      const isSaved = hospitalState.savedDoctorIds.includes(doc.id);
+      return `
+        <article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="doctor-img-box">
+              <img src="${doc.photo}" alt="${doc.name}" onerror="this.src='https://placehold.co/600x500/0284C7/FFFFFF?text=Doctor'" />
+              <button type="button" class="fav-btn ${isSaved ? 'active' : ''}" aria-label="Save ${doc.name}" onclick="toggleSaveDoctor(${doc.id}, event)">
+                <i class="fa-${isSaved ? 'solid' : 'regular'} fa-heart"></i>
+              </button>
+            </div>
+            <div style="padding: 20px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;">
+                <span class="badge badge-blue">${doc.specialty}</span>
+                <span style="font-size: 0.84rem; font-weight: 700; color: #F59E0B;"><i class="fa-solid fa-star"></i> ${doc.rating}</span>
+              </div>
+              <h3 style="font-size: 1.12rem; font-weight: 800; margin-bottom: 4px;">${doc.name}</h3>
+              <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 10px;">${doc.experience} yrs exp &bull; ${doc.languages.join(', ')}</p>
+              <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 12px;">${doc.bio}</p>
+              <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; padding-top: 10px; border-top: 1px solid var(--border-color);">
+                <span><strong>Fee:</strong> $${doc.fee}</span>
+                <span><strong>Days:</strong> ${doc.days.join(', ')}</span>
+              </div>
+            </div>
+          </div>
+          <div style="padding: 0 20px 20px; display: flex; gap: 8px;">
+            <button type="button" class="btn btn-outline btn-sm" style="flex: 1;" onclick="openDoctorProfile(${doc.id})">View Profile</button>
+            <button type="button" class="btn btn-primary btn-sm" style="flex: 1;" onclick="bookSpecificDoctor(${doc.id})">Book Visit</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDoctorsDirectory() {
+      const grid = document.getElementById('doctors-directory-grid');
+      if (!grid) return;
+      const q = (document.getElementById('doc-search-input')?.value || '').toLowerCase().trim();
+      const spec = document.getElementById('doc-specialty-filter')?.value || 'ALL';
+      const expMin = parseInt(document.getElementById('doc-exp-filter')?.value || '0', 10) || 0;
+      const day = document.getElementById('doc-day-filter')?.value || 'ALL';
+
+      const filtered = DOCTORS.filter(d => {
+        const matchesQuery = !q ||
+          d.name.toLowerCase().includes(q) ||
+          d.specialty.toLowerCase().includes(q) ||
+          d.languages.join(' ').toLowerCase().includes(q);
+        const matchesSpec = spec === 'ALL' || d.specialty === spec;
+        const matchesExp = d.experience >= expMin;
+        const matchesDay = day === 'ALL' || d.days.includes(day);
+        return matchesQuery && matchesSpec && matchesExp && matchesDay;
+      });
+
+      grid.innerHTML = filtered.length
+        ? filtered.map(doctorCardHTML).join('')
+        : `<div class="card" style="padding: 32px; grid-column: 1 / -1; text-align: center;"><p style="color: var(--text-secondary);">No doctors match your current filter criteria.</p></div>`;
+    }
+
+    function toggleSaveDoctor(docId, ev) {
+      if (ev) ev.stopPropagation();
+      const idx = hospitalState.savedDoctorIds.indexOf(docId);
+      if (idx >= 0) {
+        hospitalState.savedDoctorIds.splice(idx, 1);
+        showToast('Removed doctor from saved list.');
+      } else {
+        hospitalState.savedDoctorIds.push(docId);
+        showToast('Saved doctor to Patient Portal.');
+      }
+      renderHomeSections();
+      renderDoctorsDirectory();
+      renderPortalDashboard();
+    }
+
+    function openDoctorProfile(docId) {
+      const doc = DOCTORS.find(d => d.id === docId);
+      if (!doc) return;
+      openUniversalModal(`
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; align-items: start;">
+          <img src="${doc.photo}" alt="${doc.name}" style="width: 100%; height: 270px; object-fit: cover; object-position: top; border-radius: 16px;" onerror="this.src='https://placehold.co/500x500/0284C7/FFFFFF?text=Doctor'" />
+          <div>
+            <span class="badge badge-blue" style="margin-bottom: 8px;">${doc.specialty}</span>
+            <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 6px;">${doc.name}</h2>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 10px;">${doc.education}</p>
+            <p style="font-size: 0.92rem; color: var(--text-primary); margin-bottom: 12px;">${doc.bio}</p>
+            <div style="font-size: 0.86rem; display: grid; gap: 5px; margin-bottom: 14px;">
+              <div><strong>Experience:</strong> ${doc.experience} years</div>
+              <div><strong>Languages:</strong> ${doc.languages.join(', ')}</div>
+              <div><strong>Consultation Fee:</strong> $${doc.fee}</div>
+              <div><strong>Working Days:</strong> ${doc.days.join(', ')}</div>
+              <div><strong>Typical Slots:</strong> ${doc.slots.join(', ')}</div>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="closeUniversalModal(); bookSpecificDoctor(${doc.id});">
+              <i class="fa-solid fa-calendar-check"></i> Book This Doctor
+            </button>
+          </div>
+        </div>
+        <div style="margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border-color);">
+          <h4 style="font-weight: 700; margin-bottom: 10px;">Patient Reviews (${doc.rating} ★)</h4>
+          <div style="display: grid; gap: 10px;">
+            ${doc.reviews.map(r => `
+              <div style="padding: 12px; border-radius: 12px; background: var(--bg-secondary); font-size: 0.88rem;">
+                <strong>${r.author}:</strong> “${r.text}”
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `);
+    }
+
+    function bookSpecificDoctor(docId) {
+      const doc = DOCTORS.find(d => d.id === docId);
+      if (!doc) return;
+      navigateTo('appointment');
+      const deptSel = document.getElementById('appt-dept');
+      const docSel = document.getElementById('appt-doctor');
+      deptSel.value = doc.specialty;
+      populateDoctorSelect(doc.specialty, doc.id);
+      docSel.value = String(doc.id);
+      renderTimeSlots();
+      updateBookingSummary();
+    }
+
+    // =====================================================================
+    // DEPARTMENTS, SERVICES & CHECKUP RENDERERS
+    // =====================================================================
+    function renderDepartments() {
+      const grid = document.getElementById('departments-grid');
+      if (!grid) return;
+      grid.innerHTML = DEPARTMENTS.map(d => {
+        const deptDocs = DOCTORS.filter(doc => doc.specialty === d.name).map(doc => doc.name);
+        return `
+          <div class="card" style="overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <img src="${d.img}" alt="${d.name}" style="width: 100%; height: 170px; object-fit: cover;" onerror="this.src='https://placehold.co/600x360/0284C7/FFFFFF?text=Department'" />
+              <div style="padding: 20px;">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                  <i class="fa-solid ${d.icon}" style="color: var(--med-blue);"></i>
+                  <h3 style="font-size: 1.15rem; font-weight: 800;">${d.name}</h3>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 12px;">${d.desc}</p>
+                <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px;"><strong>Equipment:</strong> ${d.equipment}</p>
+                <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px;"><strong>Services:</strong> ${d.services.join(', ')}</p>
+                <p style="font-size: 0.82rem; color: var(--med-blue); font-weight: 600;"><strong>Doctors:</strong> ${deptDocs.length ? deptDocs.join(', ') : 'Multidisciplinary On-Call Team'}</p>
+              </div>
+            </div>
+            <div style="padding: 0 20px 20px;">
+              <button type="button" class="btn btn-primary btn-sm" style="width: 100%;" onclick="bookInDepartment('${d.name}')">
+                Book in ${d.name}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDepartmentFocus(deptName) {
+      navigateTo('departments');
+      const d = DEPARTMENTS.find(item => item.name === deptName);
+      const banner = document.getElementById('department-detail-banner');
+      if (d && banner) {
+        banner.style.display = 'block';
+        banner.innerHTML = `
+          <div class="card" style="padding: 24px; border-left: 5px solid var(--turquoise); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+            <div>
+              <span class="badge badge-turquoise" style="margin-bottom: 6px;">Selected Department</span>
+              <h2 style="font-size: 1.4rem; font-weight: 800;">${d.name}</h2>
+              <p style="color: var(--text-secondary); font-size: 0.9rem; max-width: 680px;">${d.desc} <strong>Equipment:</strong> ${d.equipment}.</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="bookInDepartment('${d.name}')">Book ${d.name} Visit</button>
+          </div>
+        `;
+      }
+    }
+
+    function bookInDepartment(deptName) {
+      navigateTo('appointment');
+      const deptSel = document.getElementById('appt-dept');
+      deptSel.value = deptName;
+      populateDoctorSelect(deptName);
+      renderTimeSlots();
+      updateBookingSummary();
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('services-catalog-grid');
+      if (!grid) return;
+      grid.innerHTML = SERVICES.map(s => `
+        <div class="card" style="padding: 22px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+              <i class="fa-solid ${s.icon}" style="color: var(--med-blue); font-size: 1.15rem;"></i>
+              <h3 style="font-weight: 800; font-size: 1.05rem;">${s.name}</h3>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 12px;">${s.desc}</p>
+            <button type="button" class="btn btn-outline btn-sm" onclick="navigateTo('appointment')">Schedule Service</button>
+          </div>
+          <span class="badge badge-blue" style="font-size: 0.86rem;">${s.price}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderCheckupPackages() {
+      const grid = document.getElementById('checkup-packages-grid');
+      if (!grid) return;
+      grid.innerHTML = CHECKUP_PACKAGES.map(pkg => `
+        <div class="card" style="padding: 26px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+              <span class="badge badge-turquoise">${pkg.badge}</span>
+              <span style="font-size: 1.5rem; font-weight: 800; color: var(--med-blue);">${pkg.price}</span>
+            </div>
+            <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 14px;">${pkg.title}</h3>
+            <ul style="list-style: none; display: grid; gap: 8px; margin-bottom: 20px; font-size: 0.9rem; color: var(--text-secondary);">
+              ${pkg.items.map(it => `<li><i class="fa-solid fa-circle-check" style="color: var(--turquoise); margin-right: 8px;"></i>${it}</li>`).join('')}
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary" style="width: 100%;" onclick="bookCheckupPackage('${pkg.title.replace(/'/g, "\\'")}')">
+            Book Checkup Package
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function bookCheckupPackage(pkgTitle) {
+      navigateTo('appointment');
+      const reasonEl = document.getElementById('appt-reason');
+      if (reasonEl) reasonEl.value = `Checkup Package requested: ${pkgTitle}`;
+      updateBookingSummary();
+      showToast(`Selected ${pkgTitle} for booking.`);
+    }
+
+    // =====================================================================
+    // ONLINE APPOINTMENT BOOKING SYSTEM (STEPS 1–8, RESCHEDULE & CANCEL)
+    // =====================================================================
+    let selectedSlot = '';
+
+    function initAppointmentForm() {
+      const deptSel = document.getElementById('appt-dept');
+      const dateInput = document.getElementById('appt-date');
+      if (!deptSel || !dateInput) return;
+
+      deptSel.innerHTML = DEPARTMENTS.map(d => `<option value="${d.name}">${d.name}</option>`).join('');
+      const today = new Date();
+      today.setDate(today.getDate() + 1);
+      const isoDate = today.toISOString().split('T')[0];
+      dateInput.min = new Date().toISOString().split('T')[0];
+      dateInput.value = isoDate;
+
+      populateDoctorSelect(deptSel.value);
+      renderTimeSlots();
+      updateBookingSummary();
+    }
+
+    function populateDoctorSelect(deptName, preferredId = null) {
+      const docSel = document.getElementById('appt-doctor');
+      const matching = DOCTORS.filter(d => d.specialty === deptName);
+      const list = matching.length ? matching : DOCTORS;
+      docSel.innerHTML = list.map(d => `<option value="${d.id}">${d.name} (${d.specialty}) — $${d.fee}</option>`).join('');
+      if (preferredId && list.some(d => d.id === preferredId)) {
+        docSel.value = String(preferredId);
+      }
+    }
+
+    function onApptDeptChange() {
+      const deptVal = document.getElementById('appt-dept').value;
+      populateDoctorSelect(deptVal);
+      selectedSlot = '';
+      renderTimeSlots();
+      updateBookingSummary();
+    }
+
+    function onApptDoctorOrDateChange() {
+      selectedSlot = '';
+      renderTimeSlots();
+      updateBookingSummary();
+    }
+
+    function getDefaultSlotsForDoctor(docId) {
+      const doc = DOCTORS.find(d => d.id === Number(docId));
+      return doc ? doc.slots : ['09:00', '10:30', '13:00', '15:00'];
+    }
+
+    function isSlotBooked(docId, dateStr, timeStr) {
+      return hospitalState.appointments.some(
+        a => a.status !== 'Cancelled' &&
+             Number(a.doctorId) === Number(docId) &&
+             a.date === dateStr &&
+             a.time === timeStr
+      );
+    }
+
+    function renderTimeSlots() {
+      const container = document.getElementById('appt-time-slots');
+      const docId = Number(document.getElementById('appt-doctor').value);
+      const dateStr = document.getElementById('appt-date').value;
+      const slots = getDefaultSlotsForDoctor(docId);
+
+      container.innerHTML = slots.map(slot => {
+        const taken = isSlotBooked(docId, dateStr, slot);
+        const isSel = selectedSlot === slot && !taken;
+        return `
+          <button type="button"
+            class="time-slot ${isSel ? 'selected' : ''}"
+            ${taken ? 'disabled title="Slot already booked"' : ''}
+            onclick="selectTimeSlot('${slot}')">
+            ${slot}${taken ? ' (Booked)' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectTimeSlot(slot) {
+      selectedSlot = slot;
+      document.getElementById('err-appt-time').textContent = '';
+      renderTimeSlots();
+      updateBookingSummary();
+      updateStepperProgress();
+    }
+
+    function updateStepperProgress() {
+      const dept = document.getElementById('appt-dept')?.value;
+      const doc = document.getElementById('appt-doctor')?.value;
+      const date = document.getElementById('appt-date')?.value;
+      const name = document.getElementById('appt-patient-name')?.value.trim();
+      const phone = document.getElementById('appt-phone')?.value.trim();
+      const reason = document.getElementById('appt-reason')?.value.trim();
+
+      setStepState('step-pill-1', dept ? 'done' : 'active');
+      setStepState('step-pill-2', doc ? 'done' : 'active');
+      setStepState('step-pill-3', date ? 'done' : 'active');
+      setStepState('step-pill-4', selectedSlot ? 'done' : 'active');
+      setStepState('step-pill-5', (name && phone && reason) ? 'done' : 'active');
+      setStepState('step-pill-8', (dept && doc && date && selectedSlot && name && phone && reason) ? 'active' : '');
+    }
+
+    function setStepState(id, cls) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('active', 'done');
+      if (cls) el.classList.add(cls);
+    }
+
+    function updateBookingSummary() {
+      const dept = document.getElementById('appt-dept')?.value || '-';
+      const docId = Number(document.getElementById('appt-doctor')?.value);
+      const doc = DOCTORS.find(d => d.id === docId);
+      const date = document.getElementById('appt-date')?.value || '-';
+      const name = document.getElementById('appt-patient-name')?.value.trim() || hospitalState.user.name;
+      const phone = document.getElementById('appt-phone')?.value.trim() || hospitalState.user.phone;
+      const reason = document.getElementById('appt-reason')?.value.trim() || 'Not entered yet';
+
+      const box = document.getElementById('booking-summary-box');
+      if (box) {
+        box.innerHTML = `
+          <div><strong>Department:</strong> ${dept}</div>
+          <div><strong>Doctor:</strong> ${doc ? doc.name : '-'} ${doc ? `($${doc.fee})` : ''}</div>
+          <div><strong>Date:</strong> ${date}</div>
+          <div><strong>Time Slot:</strong> ${selectedSlot || '<span style="color: var(--warning);">Please select a slot</span>'}</div>
+          <div><strong>Patient:</strong> ${name} (${phone})</div>
+          <div><strong>Reason:</strong> ${reason}</div>
+        `;
+      }
+      updateStepperProgress();
+    }
+
+    function confirmAppointmentBooking(e) {
+      e.preventDefault();
+      document.querySelectorAll('#appointment-booking-form .error-msg').forEach(el => (el.textContent = ''));
+
+      const dept = document.getElementById('appt-dept').value;
+      const docId = Number(document.getElementById('appt-doctor').value);
+      const doc = DOCTORS.find(d => d.id === docId);
+      const date = document.getElementById('appt-date').value;
+      const name = document.getElementById('appt-patient-name').value.trim();
+      const phone = document.getElementById('appt-phone').value.trim();
+      const reason = document.getElementById('appt-reason').value.trim();
+
+      let ok = true;
+      if (!date) {
+        document.getElementById('err-appt-date').textContent = 'Please select an appointment date.';
+        ok = false;
+      }
+      if (!selectedSlot) {
+        document.getElementById('err-appt-time').textContent = 'Please choose an available time slot.';
+        ok = false;
+      } else if (isSlotBooked(docId, date, selectedSlot)) {
+        document.getElementById('err-appt-time').textContent = 'This slot was just taken. Choose another time.';
+        renderTimeSlots();
+        ok = false;
+      }
+      if (name.length < 2) {
+        document.getElementById('err-appt-name').textContent = 'Please enter patient full name.';
+        ok = false;
+      }
+      if (phone.replace(/\D/g, '').length < 7) {
+        document.getElementById('err-appt-phone').textContent = 'Please enter a valid phone number.';
+        ok = false;
+      }
+      if (reason.length < 4) {
+        document.getElementById('err-appt-reason').textContent = 'Please briefly describe the reason for your visit.';
+        ok = false;
+      }
+      if (!ok) return;
+
+      const apptCode = 'MPH-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const newAppt = {
+        id: apptCode,
+        department: dept,
+        doctorId: docId,
+        doctorName: doc ? doc.name : 'Specialist',
+        date,
+        time: selectedSlot,
+        patientName: name,
+        phone,
+        reason,
+        status: 'Upcoming'
+      };
+
+      hospitalState.appointments.unshift(newAppt);
+      addNotification('Appointment Confirmed', `${apptCode}: ${newAppt.doctorName} (${dept}) on ${date} at ${selectedSlot}.`);
+      showToast(`Appointment ${apptCode} confirmed!`);
+
+      const confCard = document.getElementById('booking-confirmation-card');
+      confCard.style.display = 'block';
+      confCard.innerHTML = `
+        <span class="badge badge-success" style="margin-bottom: 8px;"><i class="fa-solid fa-circle-check"></i> Booking Confirmed</span>
+        <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 6px;">Ref: ${apptCode}</h3>
+        <p style="font-size: 0.9rem; margin-bottom: 12px;"><strong>Doctor:</strong> ${newAppt.doctorName} &bull; <strong>Date/Time:</strong> ${date} at ${selectedSlot}<br /><strong>Patient:</strong> ${name}</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="navigateTo('portal')">View in Portal</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openRescheduleModal('${apptCode}')">Reschedule</button>
+          <button type="button" class="btn btn-outline btn-sm" style="color: var(--danger); border-color: var(--danger);" onclick="cancelAppointment('${apptCode}')">Cancel</button>
+        </div>
+      `;
+
+      selectedSlot = '';
+      renderTimeSlots();
+      updateBookingSummary();
+      renderPortalDashboard();
+    }
+
+    function cancelAppointment(apptId) {
+      const appt = hospitalState.appointments.find(a => a.id === apptId);
+      if (!appt) return;
+      appt.status = 'Cancelled';
+      addNotification('Appointment Cancelled', `${apptId} with ${appt.doctorName} on ${appt.date} was cancelled.`);
+      showToast(`Appointment ${apptId} cancelled; time slot released.`);
+      renderTimeSlots();
+      renderPortalDashboard();
+      const confCard = document.getElementById('booking-confirmation-card');
+      if (confCard && confCard.innerHTML.includes(apptId)) {
+        confCard.style.display = 'none';
+      }
+    }
+
+    function openRescheduleModal(apptId) {
+      const appt = hospitalState.appointments.find(a => a.id === apptId);
+      if (!appt) return;
+      const slots = getDefaultSlotsForDoctor(appt.doctorId);
+      openUniversalModal(`
+        <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 8px;">Reschedule ${appt.id}</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Doctor: <strong>${appt.doctorName}</strong></p>
+        <form onsubmit="saveReschedule(event, '${appt.id}')">
+          <div class="form-group">
+            <label class="form-label" for="resched-date">New Date</label>
+            <input type="date" id="resched-date" class="form-control no-icon" value="${appt.date}" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="resched-time">New Time Slot</label>
+            <select id="resched-time" class="form-control no-icon">
+              ${slots.map(s => `<option value="${s}" ${s === appt.time ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Save New Time</button>
+        </form>
+      `);
+    }
+
+    function saveReschedule(e, apptId) {
+      e.preventDefault();
+      const appt = hospitalState.appointments.find(a => a.id === apptId);
+      if (!appt) return;
+      const newDate = document.getElementById('resched-date').value;
+      const newTime = document.getElementById('resched-time').value;
+      if (isSlotBooked(appt.doctorId, newDate, newTime) && !(appt.date === newDate && appt.time === newTime)) {
+        showToast('That slot is already occupied. Pick another time.');
+        return;
+      }
+      appt.date = newDate;
+      appt.time = newTime;
+      appt.status = 'Upcoming';
+      closeUniversalModal();
+      addNotification('Appointment Rescheduled', `${apptId} moved to ${newDate} at ${newTime}.`);
+      showToast(`Appointment ${apptId} rescheduled to ${newDate} at ${newTime}.`);
+      renderTimeSlots();
+      renderPortalDashboard();
+    }
+
+    // =====================================================================
+    // LIVE QUEUE TRACKING & NOTIFICATION CENTER
+    // =====================================================================
+    function updateQueueDisplay() {
+      const q = hospitalState.queue;
+      const ahead = Math.max(0, q.userNum - q.currentNum - 1);
+      const eta = ahead * q.avgMinutesPerPatient;
+      document.getElementById('queue-room-title').textContent = q.room;
+      document.getElementById('q-current-num').textContent = q.prefix + q.currentNum;
+      document.getElementById('q-user-num').textContent = q.prefix + q.userNum;
+      document.getElementById('q-ahead-count').textContent = String(ahead);
+      document.getElementById('q-eta-mins').textContent = ahead === 0 ? 'Your turn' : `${eta} min`;
+      document.getElementById('q-appt-status').textContent = ahead === 0 ? 'Proceed to Room Now' : 'Confirmed • Simulated Queue';
+    }
+
+    function simulateQueueAdvance() {
+      const q = hospitalState.queue;
+      if (q.currentNum < q.userNum - 1) {
+        q.currentNum += 1;
+        updateQueueDisplay();
+        const remaining = Math.max(0, q.userNum - q.currentNum - 1);
+        addNotification('Simulated Queue Update', `Now serving ${q.prefix}${q.currentNum}. ${remaining} patient(s) ahead of ${q.prefix}${q.userNum}.`);
+        showToast(`Queue moved to ${q.prefix}${q.currentNum} (simulated).`);
+      } else {
+        q.currentNum = q.userNum;
+        updateQueueDisplay();
+        addNotification('Queue Alert', `Number ${q.prefix}${q.userNum} is now being called (simulated).`);
+        showToast(`Simulated queue reached your number ${q.prefix}${q.userNum}!`);
+      }
+    }
+
+    function resetDemoQueue() {
+      hospitalState.queue.currentNum = 104;
+      hospitalState.queue.userNum = 108;
+      updateQueueDisplay();
+      showToast('Simulated queue reset to A-104.');
+    }
+
+    function requestBrowserNotifPermission() {
+      if (!('Notification' in window)) {
+        showToast('Browser notifications are not supported in this context.');
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') {
+          new Notification('Medicare Premium Hospital', { body: 'Browser alerts enabled for demo queue & appointment updates.' });
+          showToast('Browser notification permission granted.');
+        } else {
+          showToast('Browser notification permission not granted.');
+        }
+      });
+    }
+
+    function addNotification(title, detail) {
+      hospitalState.notifications.unshift({
+        id: Date.now(),
+        type: 'Update',
+        title,
+        detail,
+        read: false,
+        time: 'Just now'
+      });
+      updateNotificationBadge();
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try { new Notification(title, { body: detail }); } catch (_) {}
+      }
+    }
+
+    function updateNotificationBadge() {
+      const unread = hospitalState.notifications.filter(n => !n.read).length;
+      const badge = document.getElementById('notif-badge');
+      if (badge) {
+        badge.textContent = String(unread);
+        badge.style.display = unread > 0 ? 'grid' : 'none';
+      }
+    }
+
+    function openNotificationModal() {
+      const listHtml = hospitalState.notifications.map(n => `
+        <div style="padding: 14px; border-radius: 14px; background: ${n.read ? 'var(--bg-secondary)' : 'var(--med-blue-light)'}; border: 1px solid var(--border-color);">
+          <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px;">
+            <strong>${n.type}</strong>
+            <span>${n.time}</span>
+          </div>
+          <div style="font-weight: 700; font-size: 0.94rem; margin-bottom: 4px;">${n.title}</div>
+          <div style="font-size: 0.86rem; color: var(--text-secondary);">${n.detail}</div>
+        </div>
+      `).join('');
+
+      openUniversalModal(`
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;">
+          <h3 style="font-size: 1.3rem; font-weight: 800;">Notification Center</h3>
+          <button type="button" class="btn btn-outline btn-sm" onclick="markAllNotificationsRead()">Mark All Read</button>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px;">Note: In-app demo alerts shown here; connect backend SMS/email/push providers for external delivery.</p>
+        <div style="display: grid; gap: 10px;">${listHtml}</div>
+      `);
+    }
+
+    function markAllNotificationsRead() {
+      hospitalState.notifications.forEach(n => (n.read = true));
+      updateNotificationBadge();
+      openNotificationModal();
+    }
+
+    // =====================================================================
+    // GALLERY, BLOG & CONTACT
+    // =====================================================================
+    function renderGallery(category) {
+      const grid = document.getElementById('gallery-grid');
+      if (!grid) return;
+      const items = category === 'ALL' ? GALLERY_ITEMS : GALLERY_ITEMS.filter(g => g.category === category);
+      grid.innerHTML = items.map((item, idx) => `
+        <div class="card" style="overflow: hidden; cursor: pointer;" onclick="openGalleryItem(${idx}, '${category}')">
+          <div style="height: 210px; position: relative; background: var(--bg-tertiary);">
+            <img src="${item.type === 'video' ? item.poster : item.src}" alt="${item.title}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://placehold.co/600x400/0284C7/FFFFFF?text=Medicare+Media'" />
+            ${item.type === 'video' ? `<div style="position: absolute; inset: 0; background: rgba(15,23,42,0.35); display: grid; place-items: center; color: #fff;"><i class="fa-solid fa-circle-play fa-3x"></i></div>` : ''}
+          </div>
+          <div style="padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-weight: 700; font-size: 0.92rem;">${item.title}</span>
+            <span class="badge badge-blue">${item.category}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterGallery(cat, btn) {
+      document.querySelectorAll('#gallery-filter-buttons button').forEach(b => {
+        b.classList.remove('btn-primary');
+        b.classList.add('btn-outline');
+      });
+      if (btn) {
+        btn.classList.remove('btn-outline');
+        btn.classList.add('btn-primary');
+      }
+      renderGallery(cat);
+    }
+
+    function openGalleryItem(idx, category) {
+      const items = category === 'ALL' ? GALLERY_ITEMS : GALLERY_ITEMS.filter(g => g.category === category);
+      const item = items[idx] || GALLERY_ITEMS[0];
+      if (!item) return;
+      if (item.type === 'video') {
+        openUniversalModal(`
+          <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 12px;">${item.title}</h3>
+          <video controls autoplay style="width: 100%; border-radius: 14px; max-height: 440px; background: #000;">
+            <source src="${item.src}" type="video/mp4" />
+          </video>
+        `);
+      } else {
+        openUniversalModal(`
+          <span class="badge badge-blue" style="margin-bottom: 8px;">${item.category}</span>
+          <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 12px;">${item.title}</h3>
+          <img src="${item.src}" alt="${item.title}" style="width: 100%; max-height: 520px; object-fit: cover; border-radius: 14px;" onerror="this.src='https://placehold.co/800x500/0284C7/FFFFFF?text=Medicare+Photo'" />
+        `);
+      }
+    }
+
+    function renderBlog(category) {
+      const grid = document.getElementById('blog-grid');
+      if (!grid) return;
+      const posts = category === 'ALL' ? BLOG_POSTS : BLOG_POSTS.filter(p => p.category === category);
+      grid.innerHTML = posts.map(post => `
+        <article class="card" style="overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <img src="${post.img}" alt="${post.title}" style="width: 100%; height: 185px; object-fit: cover;" onerror="this.src='https://placehold.co/600x400/14B8A6/FFFFFF?text=Medical+Article'" />
+            <div style="padding: 20px;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px;">
+                <span class="badge badge-turquoise">${post.category}</span>
+                <span>${post.date}</span>
+              </div>
+              <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 8px;">${post.title}</h3>
+              <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 12px;">${post.body.slice(0, 115)}...</p>
+            </div>
+          </div>
+          <div style="padding: 0 20px 20px; display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">${post.author}</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openArticleModal(${post.id})">Read Article</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterBlog(cat, btn) {
+      document.querySelectorAll('#blog-filter-buttons button').forEach(b => {
+        b.classList.remove('btn-primary');
+        b.classList.add('btn-outline');
+      });
+      if (btn) {
+        btn.classList.remove('btn-outline');
+        btn.classList.add('btn-primary');
+      }
+      renderBlog(cat);
+    }
+
+    function openArticleModal(postId) {
+      const post = BLOG_POSTS.find(p => p.id === postId);
+      if (!post) return;
+      openUniversalModal(`
+        <span class="badge badge-turquoise" style="margin-bottom: 8px;">${post.category}</span>
+        <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 8px;">${post.title}</h2>
+        <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 16px;">By <strong>${post.author}</strong> &bull; ${post.date}</p>
+        <img src="${post.img}" alt="${post.title}" style="width: 100%; height: 240px; object-fit: cover; border-radius: 14px; margin-bottom: 16px;" onerror="this.src='https://placehold.co/800x400/0284C7/FFFFFF?text=Article'" />
+        <p style="color: var(--text-primary); line-height: 1.75; margin-bottom: 16px;">${post.body}</p>
+        <p style="font-size: 0.82rem; color: var(--text-muted);">Educational health note from Medicare Premium Hospital. Consult a physician for personalized diagnosis.</p>
+      `);
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.querySelectorAll('#contact-form .error-msg').forEach(el => (el.textContent = ''));
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const msg = document.getElementById('contact-msg').value.trim();
+      let ok = true;
+      if (name.length < 2) {
+        document.getElementById('err-contact-name').textContent = 'Please enter your name.';
+        ok = false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('err-contact-email').textContent = 'Please enter a valid email.';
+        ok = false;
+      }
+      if (msg.length < 5) {
+        document.getElementById('err-contact-msg').textContent = 'Please write a short message.';
+        ok = false;
+      }
+      if (!ok) return;
+      e.target.reset();
+      showToast('Thank you! Your inquiry has been logged for our patient relations team.');
+    }
+
+    function selectMapZone(titleHtml, note) {
+      document.getElementById('map-pin-label').innerHTML = titleHtml;
+      document.getElementById('map-zone-note').textContent = note;
+    }
+
+    // =====================================================================
+    // PATIENT DASHBOARD & CANVAS CHART
+    // =====================================================================
+    function renderPortalDashboard() {
+      const u = hospitalState.user;
+      const welcome = document.getElementById('portal-welcome-title');
+      const meta = document.getElementById('portal-user-meta');
+      const summary = document.getElementById('portal-profile-summary');
+      const prefName = document.getElementById('pref-name');
+      const prefPhone = document.getElementById('pref-phone');
+
+      if (welcome) welcome.textContent = `Welcome, ${u.name}`;
+      if (meta) meta.textContent = `${u.email} • ${u.phone} • ${u.role}`;
+      if (summary) {
+        const upcomingCount = hospitalState.appointments.filter(a => a.status === 'Upcoming').length;
+        const completedCount = hospitalState.appointments.filter(a => a.status === 'Completed').length;
+        summary.innerHTML = `<strong>Upcoming Visits:</strong> ${upcomingCount} &bull; <strong>Completed:</strong> ${completedCount} &bull; <strong>Saved Doctors:</strong> ${hospitalState.savedDoctorIds.length}`;
+      }
+      if (prefName) prefName.value = u.name;
+      if (prefPhone) prefPhone.value = u.phone;
+
+      // Appointments list
+      const apptList = document.getElementById('portal-appointments-list');
+      const apptCount = document.getElementById('portal-appt-count');
+      if (apptCount) apptCount.textContent = `${hospitalState.appointments.length} Total`;
+      if (apptList) {
+        apptList.innerHTML = hospitalState.appointments.map(a => {
+          const badgeCls = a.status === 'Upcoming' ? 'badge-blue' : (a.status === 'Completed' ? 'badge-success' : 'badge-danger');
+          return `
+            <div style="padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border-color); background: var(--bg-secondary); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+              <div>
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                  <strong>${a.id}</strong>
+                  <span class="badge ${badgeCls}">${a.status}</span>
+                </div>
+                <div style="font-weight: 700; font-size: 0.94rem;">${a.doctorName} (${a.department})</div>
+                <div style="font-size: 0.82rem; color: var(--text-secondary);">${a.date} at ${a.time} &bull; ${a.reason}</div>
+              </div>
+              ${a.status === 'Upcoming' ? `
+                <div style="display: flex; gap: 8px;">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="openRescheduleModal('${a.id}')">Reschedule</button>
+                  <button type="button" class="btn btn-outline btn-sm" style="color: var(--danger); border-color: var(--danger);" onclick="cancelAppointment('${a.id}')">Cancel</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Saved Doctors
+      const savedBox = document.getElementById('portal-saved-doctors');
+      if (savedBox) {
+        const savedDocs = DOCTORS.filter(d => hospitalState.savedDoctorIds.includes(d.id));
+        savedBox.innerHTML = savedDocs.length
+          ? savedDocs.map(d => `
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; border-radius: 12px; background: var(--bg-secondary);">
+                <div>
+                  <div style="font-weight: 700; font-size: 0.88rem;">${d.name}</div>
+                  <div style="font-size: 0.78rem; color: var(--text-muted);">${d.specialty} &bull; $${d.fee}</div>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="bookSpecificDoctor(${d.id})">Book</button>
+              </div>
+            `).join('')
+          : `<p style="font-size: 0.86rem; color: var(--text-muted);">No doctors saved yet. Click the heart icon on any doctor card.</p>`;
+      }
+
+      drawPortalChart();
+    }
+
+    function drawPortalChart() {
+      const canvas = document.getElementById('portal-chart-canvas');
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const upcoming = hospitalState.appointments.filter(a => a.status === 'Upcoming').length;
+      const completed = hospitalState.appointments.filter(a => a.status === 'Completed').length;
+      const saved = hospitalState.savedDoctorIds.length;
+      const labels = ['Upcoming', 'Completed', 'Saved Docs'];
+      const values = [upcoming, completed, saved];
+      const colors = ['#0284C7', '#14B8A6', '#0EA5E9'];
+      const maxVal = Math.max(...values, 4);
+
+      ctx.fillStyle = hospitalState.theme === 'dark' ? '#CBD5E1' : '#334155';
+      ctx.font = '600 12px Inter, sans-serif';
+
+      labels.forEach((lbl, i) => {
+        const barW = 54;
+        const gap = 36;
+        const startX = 36 + i * (barW + gap);
+        const barH = Math.max(10, Math.round((values[i] / maxVal) * 110));
+        const y = h - 38 - barH;
+
+        ctx.fillStyle = colors[i];
+        ctx.beginPath();
+        ctx.roundRect(startX, y, barW, barH, 8);
+        ctx.fill();
+
+        ctx.fillStyle = hospitalState.theme === 'dark' ? '#F8FAFC' : '#0F172A';
+        ctx.fillText(String(values[i]), startX + 20, y - 6);
+
+        ctx.fillStyle = hospitalState.theme === 'dark' ? '#94A3B8' : '#475569';
+        ctx.fillText(lbl, startX - 2, h - 16);
+      });
+    }
+
+    function saveAccountSettings(e) {
+      e.preventDefault();
+      const n = document.getElementById('pref-name').value.trim();
+      const p = document.getElementById('pref-phone').value.trim();
+      if (n.length >= 2) hospitalState.user.name = n;
+      if (p.replace(/\D/g, '').length >= 7) hospitalState.user.phone = p;
+      renderPortalDashboard();
+      showToast('Account preferences updated for current session.');
+    }
+
+    function downloadSampleDocument(title, bodyText) {
+      const blob = new Blob([`${title}\nMedicare Premium Hospital (Demo Summary)\n\n${bodyText}`], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${title}.`);
+    }
+
+    // =====================================================================
+    // CHAT WIDGET, MODALS & TOASTS
+    // =====================================================================
+    function toggleChatWindow(forceState) {
+      const win = document.getElementById('chat-window');
+      if (!win) return;
+      if (typeof forceState === 'boolean') win.classList.toggle('open', forceState);
+      else win.classList.toggle('open');
+    }
+
+    function sendQuickChat(text) {
+      appendChatBubble(text, 'user');
+      respondConcierge(text);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('chat-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      appendChatBubble(text, 'user');
+      respondConcierge(text);
+    }
+
+    function appendChatBubble(text, who) {
+      const box = document.getElementById('chat-messages');
+      if (!box) return;
+      const div = document.createElement('div');
+      div.className = `chat-bubble ${who}`;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function respondConcierge(query) {
+      const q = query.toLowerCase();
+      let reply = 'Our outpatient hours are Mon–Sat 07:30–21:00. You can book directly under Online Appointment or view specialists under Doctors.';
+      if (q.includes('book') || q.includes('appointment')) {
+        reply = 'Opening Online Appointment for you—pick your department, doctor, date, and open time slot.';
+        navigateTo('appointment');
+      } else if (q.includes('checkup')) {
+        reply = 'We offer Executive Full-Body, Cardiac & Longevity, Women’s Wellness, and Pediatric packages under Medical Checkup.';
+        navigateTo('checkup');
+      } else if (q.includes('emergency')) {
+        reply = 'For emergencies, call +998 71 200 09 11 or local emergency services immediately. Opening Emergency info.';
+        navigateTo('emergency');
+      }
+      setTimeout(() => appendChatBubble(reply, 'bot'), 260);
+    }
+
+    function openUniversalModal(html) {
+      document.getElementById('universal-modal-content').innerHTML = html;
+      document.getElementById('universal-modal').classList.add('open');
+    }
+
+    function closeUniversalModal() {
+      document.getElementById('universal-modal').classList.remove('open');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'universal-modal') closeUniversalModal();
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `<i class="fa-solid fa-circle-info" style="color: var(--turquoise-bright); margin-top: 2px;"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 320);
+      }, 3600);
+    }
+  </script>
+</body>
+</html>
